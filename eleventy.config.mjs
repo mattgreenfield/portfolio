@@ -1,7 +1,7 @@
-const CleanCSS = require("clean-css");
-const PostCSSPlugin = require("eleventy-plugin-postcss");
-const { DateTime } = require("luxon");
-const Image = require("@11ty/eleventy-img");
+import CleanCSS from "clean-css";
+import PostCSSPlugin from "eleventy-plugin-postcss";
+import { DateTime } from "luxon";
+import Image from "@11ty/eleventy-img";
 
 async function imageShortcode(src, alt, sizes = null) {
   let metadata = await Image(src, {
@@ -23,7 +23,7 @@ async function imageShortcode(src, alt, sizes = null) {
   return Image.generateHTML(metadata, imageAttributes);
 }
 
-module.exports = function (eleventyConfig) {
+export default function (eleventyConfig) {
   // Copy `img/` to `_site/img`
   eleventyConfig.addPassthroughCopy("assets/fonts");
   eleventyConfig.addPassthroughCopy({ "assets/favicon": "/" });
@@ -61,4 +61,4 @@ module.exports = function (eleventyConfig) {
   return {
     // markdownTemplateEngine: "njk",
   };
-};
+}

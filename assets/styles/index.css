@@ -1,6 +1,4 @@
-@import "tailwindcss/base";
-@import "tailwindcss/components";
-@import "tailwindcss/utilities";
+@import "tailwindcss";
 
 @import "./font-face.css";
 @import "./variables.css";
@@ -21,14 +19,12 @@ html {
 }
 
 .page {
-  background-color: var(--color-page-bg);
   color: var(--color-text);
-  min-height: calc(100% - 20px);
-  overflow: hidden;
+  /* min-height: calc(100% - 20px); */
+  /* overflow: hidden; */
   z-index: 1;
-  box-shadow: 6px 6px 15px -7px #6a6a6a;
 
-  @apply flex flex-col relative p-3 sm:p-4 md:p-6 leading-relaxed m-2 sm:m-2.5;
+  @apply flex flex-col relative p-3 sm:p-4 md:p-6 leading-relaxed;
 
   transition-property: color background-color;
   transition-duration: 0.1s;
@@ -112,7 +108,8 @@ html {
 
 .link {
   text-decoration-color: var(--color-secondary);
-  box-shadow: inset 0px -0.15em 0px var(--color-page-bg),
+  box-shadow:
+    inset 0px -0.15em 0px var(--color-page-bg),
     inset 0 -0.35em 0 var(--color-secondary);
 
   &,

@@ -86,118 +86,12 @@ x-data="{
             <a href="/cv" class="button"><span>Find out more</span></a>
         </div>
     </div>
-    <div class="relative hidden md:block" x-bind:style="{ '--scrollPerc': toTop - headerScrollPerc }">
-        <div class="not-sr-only absolute top-0 left-0 space-y-4">
-            <div 
-                class="h-20 w-screen rounded-full bg-[var(--color-secondary)] opacity-90 translate-x-[calc(var(--scrollPerc)*1.15px)]" >
-            </div>
-            <div 
-                class="h-20 w-screen rounded-full bg-[var(--color-secondary)] opacity-70 ml-[5%] translate-x-[calc(var(--scrollPerc)*1px)]" >
-            </div>
-        </div>
-    </div>
-    </div>
-    <div class="info-box">
+    
+    <!-- <div class="info-box">
         <h2 class="text-lg">I'm looking for work</h2>
         <p>I'm currently looking for remote or hybrid frontend developer roles in Sussex. <a class="font-semibold link" href="mailto:gmattgreenfield@gmail.com">Please get in touch</a></p>
-    </div>
+    </div> -->
 </header>
-
-<section>
-    <h2>Latest side projects</h2>
-    <p>There’s no such thing as a bad idea right? ....right?</p>
-    <ul class="grid gap-4 mt-2 sm:grid-cols-2">
-        {%- for project in sideProjects -%}
-        <li>
-            <a href="{{project.href}}" class="group overflow-hidden block card !pt-14 !pb-2.5" target="_blank">
-                <div class="translate-y-6 group-hover:translate-y-0 duration-300">
-                    <h3 class="m-0">{{project.title}}</h3>
-                    <span class="opacity-0 group-hover:opacity-100 transition-opacity duration-500 text-gray-500 text-base link-with-arrow">View on Github</span>
-                </div>
-            </a>
-        </li>
-        {%- endfor -%}
-    </ul>
-</section>
-
-<section 
-    x-data="{
-        x: 8,
-        y: 8,
-        v: {x: 0, y: 0},
-        setViewportSize() {
-            const el = document.documentElement;
-            this.v = {
-                x: el.clientWidth,
-                y: el.clientHeight,
-            }
-        },
-        init() {
-            this.setViewportSize();
-        }
-    }" 
-    x-bind:style="{ '--pos-x': `${x}`, '--pos-y': `${y}` }" 
-    @mousemove.window="(event) => {
-        x = (event.clientX - (v.x/2)) / 60;
-        y = (event.clientY - (v.y/2)) / 60;
-    }"
->
-    <h2 class="mb-10">A few of my favourite things</h2>
-    <ul class="grid md:flex justify-around gap-20 px-10 mt-2">
-        {%- for thing in favouriteThings -%}
-                {% assign filename = "assets/images/" | append: thing.image %}
-        <li class="relative">
-            <div class="border-2 border-black">
-                {% image filename, thing.altText, '220px' %}
-            </div>
-            <div class="card font-semibold text-xl !pt-14 !pb-4 follow-cursor relative -top-12 left-4 z-10">{{ thing.name }}</div>
-            <svg width="109" height="67" viewBox="0 0 109 67" fill="currentColor" xmlns="http://www.w3.org/2000/svg" 
-                class="text-[var(--color-secondary)] absolute {{ thing.dotClasses }}">
-                <circle cx="5.5" cy="5.5" r="5.5" />
-                <circle cx="19.5" cy="5.5" r="5.5" />
-                <circle cx="33.5" cy="5.5" r="5.5" />
-                <circle cx="47.5" cy="5.5" r="5.5" />
-                <circle cx="61.5" cy="5.5" r="5.5" />
-                <circle cx="75.5" cy="5.5" r="5.5" />
-                <circle cx="89.5" cy="5.5" r="5.5" />
-                <circle cx="103.5" cy="5.5" r="5.5" />
-                <circle cx="5.5" cy="19.5" r="5.5" />
-                <circle cx="19.5" cy="19.5" r="5.5" />
-                <circle cx="33.5" cy="19.5" r="5.5" />
-                <circle cx="47.5" cy="19.5" r="5.5" />
-                <circle cx="61.5" cy="19.5" r="5.5" />
-                <circle cx="75.5" cy="19.5" r="5.5" />
-                <circle cx="89.5" cy="19.5" r="5.5" />
-                <circle cx="103.5" cy="19.5" r="5.5" />
-                <circle cx="5.5" cy="33.5" r="5.5" />
-                <circle cx="19.5" cy="33.5" r="5.5" />
-                <circle cx="33.5" cy="33.5" r="5.5" />
-                <circle cx="47.5" cy="33.5" r="5.5" />
-                <circle cx="61.5" cy="33.5" r="5.5" />
-                <circle cx="75.5" cy="33.5" r="5.5" />
-                <circle cx="89.5" cy="33.5" r="5.5" />
-                <circle cx="103.5" cy="33.5" r="5.5" />
-                <circle cx="5.5" cy="47.5" r="5.5" />
-                <circle cx="19.5" cy="47.5" r="5.5" />
-                <circle cx="33.5" cy="47.5" r="5.5" />
-                <circle cx="47.5" cy="47.5" r="5.5" />
-                <circle cx="61.5" cy="47.5" r="5.5" />
-                <circle cx="75.5" cy="47.5" r="5.5" />
-                <circle cx="89.5" cy="47.5" r="5.5" />
-                <circle cx="103.5" cy="47.5" r="5.5" />
-                <circle cx="5.5" cy="61.5" r="5.5" />
-                <circle cx="19.5" cy="61.5" r="5.5" />
-                <circle cx="33.5" cy="61.5" r="5.5" />
-                <circle cx="47.5" cy="61.5" r="5.5" />
-                <circle cx="61.5" cy="61.5" r="5.5" />
-                <circle cx="75.5" cy="61.5" r="5.5" />
-                <circle cx="89.5" cy="61.5" r="5.5" />
-                <circle cx="103.5" cy="61.5" r="5.5" />
-            </svg>
-        </li>
-        {%- endfor -%}
-    </ul>
-</section>
 
 <section>
     <div class="flex justify-between">

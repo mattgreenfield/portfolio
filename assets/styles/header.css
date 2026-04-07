@@ -1,3 +1,5 @@
+@reference "tailwindcss";
+
 .header {
   @apply flex print:mb-2;
 }

@@ -71,8 +71,8 @@
       transparent 0,
       transparent 25%,
       var(--gradient-end) 25%,
-      var(--gradient-end) 80%,
-      #e8e8e8 80%,
+      var(--gradient-end) calc(100vh - 180px),
+      #e8e8e8 10px,
       #e8e8e8 100%
     );
   }

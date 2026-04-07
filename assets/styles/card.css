@@ -1,12 +1,16 @@
+@reference "tailwindcss";
+
 .card {
   @apply px-3 py-6 sm:p-6  bg-white text-gray-800 overflow-hidden;
+  @apply border-gray-800 rounded-xl border-10;
+
   @apply print:border-none print:p-0 print:rounded-none;
-  /* @apply border-gray-200 rounded-lg border; */
-  @apply border-black rounded border-2;
 }
 
 a.card {
-  transition: box-shadow 200ms ease, transform 200ms ease;
+  transition:
+    box-shadow 200ms ease,
+    transform 200ms ease;
 
   &:hover {
     transform: translate(4px, -4px);
