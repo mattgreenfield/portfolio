@@ -1,7 +1,7 @@
 ---
 title: Moving from React to Vue
-path: '/blog/moving-to-vue'
-date: '2018-12-12'
+path: "/blog/moving-to-vue"
+date: "2018-12-12"
 ---
 
 I've been working with [React](https://reactjs.org/) for the last year but have recently also started working with [Vue](https://vuejs.org/). Although they do both have thier own pros and cons, they are both Javascript libraries that let you build interfaces with 'reactive' components using a 'virtual' DOM.

@@ -1,7 +1,7 @@
 ---
 title: Frontend Tooling in an Agency Enviroment
-path: '/blog/agency-tooling'
-date: '2017-10-21'
+path: "/blog/agency-tooling"
+date: "2017-10-21"
 ---
 
 This posts is, in essence, a list of things that I wish we were using more of in my current role and a list of excuses as to why we aren't doing them.

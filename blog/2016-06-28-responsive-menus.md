@@ -1,8 +1,8 @@
 ---
 title: Responsive Menus in a CMS
 excerpt: My attempt at solving the problem of long site navigation menus on small screens.
-path: '/blog/responsive-menu'
-date: '2016-06-28'
+path: "/blog/responsive-menu"
+date: "2016-06-28"
 image: null
 ---
 
@@ -33,18 +33,18 @@ Here's what I've got so far (getting widths of flexbox elements with javascript 
 
 ```html
 <nav class="js-site-navigation-container">
-                    <ul class="reset-list list--inline js-site-navigation">
-                        <li class="navigation__item"><a href="">Home</a></li>
-                        <li class="navigation__item"><a href="">Work</a></li>
-                        <li class="navigation__item"><a href="">Services</a></li>
-                        <li class="navigation__item"><a href="">Blog</a></li>
-                        <li class="navigation__item"><a href="">Contact</a></li>
-                        <li class="navigation__item" id="js-navigation-more">
-                            More <span clas="i i-menu"></span>
-                            <ul class="navigation__dropdown"></ul>
-                        </li>
-                    </ul>
-                </nav>
+  <ul class="reset-list list--inline js-site-navigation">
+    <li class="navigation__item"><a href="">Home</a></li>
+    <li class="navigation__item"><a href="">Work</a></li>
+    <li class="navigation__item"><a href="">Services</a></li>
+    <li class="navigation__item"><a href="">Blog</a></li>
+    <li class="navigation__item"><a href="">Contact</a></li>
+    <li class="navigation__item" id="js-navigation-more">
+      More <span clas="i i-menu"></span>
+      <ul class="navigation__dropdown"></ul>
+    </li>
+  </ul>
+</nav>
 ```
 
 ### jQuery

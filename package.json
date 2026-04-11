@@ -4,16 +4,28 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "build": "npx @11ty/eleventy",
-    "dev": "npx @11ty/eleventy --serve",
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "build": "npm run build:scripts && npx @11ty/eleventy",
+    "dev": "npm run build:scripts && npx @11ty/eleventy --serve",
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "lint": "eslint .",
+    "build:scripts": "tsc -p tsconfig.scripts.json",
+    "typecheck": "tsc --noEmit",
+    "format": "prettier . --write --ignore-unknown"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "devDependencies": {
     "@11ty/eleventy": "^3.1.5",
-    "tailwindcss": "^4.2.2"
+    "tailwindcss": "^4.2.2",
+    "eslint": "^9.0.0",
+    "typescript": "^5.8.0",
+    "typescript-eslint": "^8.0.0",
+    "@eslint/js": "^9.0.0",
+    "globals": "^16.0.0",
+    "@types/node": "^22.0.0",
+    "prettier": "^3.3.0",
+    "@shopify/prettier-plugin-liquid": "^1.5.0"
   },
   "dependencies": {
     "@11ty/eleventy-img": "^6.0.4",

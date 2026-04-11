@@ -26,6 +26,7 @@ async function imageShortcode(src, alt, sizes = null) {
 export default function (eleventyConfig) {
   // Copy `img/` to `_site/img`
   eleventyConfig.addPassthroughCopy("assets/fonts");
+  eleventyConfig.addPassthroughCopy("assets/scripts");
   eleventyConfig.addPassthroughCopy({ "assets/favicon": "/" });
   // eleventyConfig.addPassthroughCopy("assets/images");
 
@@ -44,15 +45,17 @@ export default function (eleventyConfig) {
   });
   eleventyConfig.addShortcode("year", () => `${new Date().getFullYear()}`);
 
+  eleventyConfig.addCollection("blog", function (collectionApi) {
+    return collectionApi.getFilteredByGlob("blog/*.md").reverse();
+  });
+
   // List of all the 'tech' tags
   eleventyConfig.addCollection("tech", function (collectionApi) {
     const tagsList = new Set();
     collectionApi.getAll().map((item) => {
       if (item.data.tags) {
         // handle pages that don't have tags
-        item.data.tags
-          .filter((tag) => !["job"].includes(tag))
-          .map((tag) => tagsList.add(tag));
+        item.data.tags.filter((tag) => !["job"].includes(tag)).map((tag) => tagsList.add(tag));
       }
     });
     return tagsList;

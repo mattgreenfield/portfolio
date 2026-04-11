@@ -1,6 +1,5 @@
 ---
-tags:
-  [Vue, Typescript, ChartJs, PWA, VueX, Cypress, CSS, Sass, Canvas, Storybook]
+tags: [Vue, Typescript, ChartJs, PWA, VueX, Cypress, CSS, Sass, Canvas, Storybook]
 name: StratumFive
 slug: s5
 job: Frontend developer

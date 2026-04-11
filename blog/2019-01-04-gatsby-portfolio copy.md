@@ -1,7 +1,7 @@
 ---
 title: My New Portfolio
-path: '/blog/gatsby-portfolio'
-date: '2019-01-04'
+path: "/blog/gatsby-portfolio"
+date: "2019-01-04"
 ---
 
 Well it wouldn't be a new year without a new portfolio site design from me! But this time I've completly rewritten the code from the ground up.

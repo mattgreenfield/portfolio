@@ -1,33 +1,103 @@
 @reference "tailwindcss";
 
-html {
-  height: 100%;
+:root {
+  --type-min-vw: 22.5rem;
+  --type-max-vw: 90rem;
+
+  --text-body: clamp(1rem, 0.95rem + 0.24vw, 1.25rem);
+  --text-small: clamp(0.875rem, 0.84rem + 0.12vw, 1rem);
+  --text-lead: clamp(1.125rem, 1.03rem + 0.4vw, 1.5rem);
+
+  --heading-xl-min: 3rem;
+  --heading-xl-max: 8rem;
+  --heading-xl: clamp(
+    var(--heading-xl-min),
+    calc(
+      var(--heading-xl-min) +
+        (var(--heading-xl-max) - var(--heading-xl-min)) *
+        ((100vw - var(--type-min-vw)) / (var(--type-max-vw) - var(--type-min-vw)))
+    ),
+    var(--heading-xl-max)
+  );
+  --heading-1: clamp(2rem, 1.55rem + 1.9vw, 3.5rem);
+  --heading-2: clamp(1.55rem, 1.32rem + 0.95vw, 2.35rem);
+  --heading-3: clamp(1.3rem, 1.18rem + 0.55vw, 1.85rem);
+  --heading-4: clamp(1.15rem, 1.07rem + 0.38vw, 1.5rem);
+  --heading-5: clamp(1.03rem, 0.995rem + 0.2vw, 1.2rem);
+  --heading-6: clamp(1rem, 0.98rem + 0.08vw, 1.08rem);
 }
 
-h1,
-h2,
-h3,
-h4,
-h5,
-h6 {
-  @apply font-sans;
-  font-weight: 600;
-  line-height: 1.2;
-  margin-bottom: 0.4em;
-  @apply print:mt-5;
+@layer base {
+  html {
+    height: 100%;
+    font-size: clamp(100%, 98% + 0.2vw, 112.5%);
+  }
+
+  body {
+    font-family: var(--font-body);
+    font-size: var(--text-body);
+    line-height: 1.6;
+  }
+
+  small {
+    font-size: var(--text-small);
+  }
 }
 
-h1 {
-  @apply text-4xl sm:text-[2.8rem];
-}
-h2 {
-  @apply text-xl sm:text-[1.6rem];
-}
-h3 {
-  font-size: 1.4rem;
-}
-h4 {
-  font-size: 1.3rem;
+@layer components {
+  
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6,
+  .heading-1,
+  .heading-2,
+  .heading-3,
+  .heading-4,
+  .heading-5,
+  .heading-6,
+  .heading-xl{
+    font-family: var(--font-heading);
+    font-weight: 600;
+    line-height: 1;
+    text-wrap: balance;
+    margin-bottom: 0.4em;
+    @apply print:mt-5;
+  }
+
+  h1, .heading-1 {
+    font-size: var(--heading-1);
+  }
+
+  h2, .heading-2 {
+    font-size: var(--heading-2);
+  }
+
+  h3, .heading-3 {
+    font-size: var(--heading-3);
+  }
+
+  h4, .heading-4 {
+    font-size: var(--heading-4);
+  }
+
+  h5, .heading-5 {
+    font-size: var(--heading-5);
+  }
+
+  h6, .heading-6 {
+    font-size: var(--heading-6);
+  }
+
+  .heading-xl {
+    font-size: var(--heading-xl);
+  }
+
+  .subheading {
+    @apply text-xs uppercase tracking-[0.13em] text-gray-500;
+  }
 }
 
 button {
@@ -37,10 +107,6 @@ button {
   font-family: inherit;
   color: inherit;
   font-size: inherit;
-
-  /* &:focus {
-    @extend %focus;
-  } */
 }
 
 ::selection {

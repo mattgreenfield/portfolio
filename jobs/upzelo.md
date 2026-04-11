@@ -4,14 +4,7 @@ name: Upzelo
 slug: upzelo
 job: Senior frontend developer
 images:
-  [
-    "upzelo/1.jpg",
-    "upzelo/2.jpg",
-    "upzelo/3.jpg",
-    "upzelo/4.jpg",
-    "upzelo/5.jpg",
-    "upzelo/6.jpg",
-  ]
+  ["upzelo/1.jpg", "upzelo/2.jpg", "upzelo/3.jpg", "upzelo/4.jpg", "upzelo/5.jpg", "upzelo/6.jpg"]
 date: 2021-09-00
 endDate: null
 ---

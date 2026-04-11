@@ -1,8 +1,8 @@
 ---
 title: Colour Picker Concept
-image: '../../images/portfolio/dashboard.jpg'
-path: '/blog/color-picker'
-date: '2016-10-30'
+image: "../../images/portfolio/dashboard.jpg"
+path: "/blog/color-picker"
+date: "2016-10-30"
 ---
 
 Challenged with creating a colour picker that doesn't allow for poor colour choices, and a weekend at home alone, I wire-framed and prototyped this concept based on "colour collections".

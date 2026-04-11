@@ -1,9 +1,9 @@
 ---
-title: 'Jekyll and Critical Path CSS'
+title: "Jekyll and Critical Path CSS"
 excerpt: How I'm using Penthouse and Jekyll for my critical path CSS
 featured: true
-path: '/blog/jekyll-critical-path'
-date: '2014-07-27'
+path: "/blog/jekyll-critical-path"
+date: "2014-07-27"
 image: null
 ---
 
@@ -20,18 +20,18 @@ Until I realised that Jekyll has a feature baked in for exactly this! Includes.
 So I've set Penthouse up to post its contents to a `critical-css.html` file in my Jekyll `_includes` directory. I'm doing this using the following in my gulpfile;
 
 ```js
-gulp.task('penthouse', function() {
+gulp.task("penthouse", function () {
   penthouse(
     {
-      url: 'http://localhost:4000/index.html',
-      css: '../_site/assets/css/styles.min.css',
+      url: "http://localhost:4000/index.html",
+      css: "../_site/assets/css/styles.min.css",
       width: 1920, // viewport width
       height: 1080, // viewport height
     },
-    function(err, criticalCss) {
+    function (err, criticalCss) {
       console.log(criticalCss);
       console.log(err);
-      fs.writeFile('../_includes/critical-css.html', criticalCss); // Write the contents to a jekyll include
+      fs.writeFile("../_includes/critical-css.html", criticalCss); // Write the contents to a jekyll include
     }
   );
 });
@@ -40,7 +40,9 @@ gulp.task('penthouse', function() {
 Then I'm including that file in the `<head>` of my template using;
 
 ```html
-<style>{% raw  %}{% include critical-css.html %}{% endraw %}</style>
+<style>
+  {% raw  %}{% include critical-css.html %}{% endraw %}
+</style>
 ```
 
 ## The Caveats

@@ -1,7 +1,7 @@
 ---
 title: Scrum master training
-path: '/blog/scrum-master-training'
-date: '2018-09-09'
+path: "/blog/scrum-master-training"
+date: "2018-09-09"
 ---
 
 In order to improve how we do agile we went on some Scrum master training. The aim was not to become a team full of scrum masters.

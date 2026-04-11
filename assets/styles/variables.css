@@ -1,4 +1,8 @@
 :root {
+  /* Tailwind v4 spacing token fallback; keeps DevTools quiet when utilities reference --spacing. */
+  --spacing: 0.25rem;
+  --font-body: "Ridley", "Roboto", "Helvetica Neue", Arial, sans-serif;
+  --font-heading: "Ridley", "Roboto", "Helvetica Neue", Arial, sans-serif;
   --color-page-bg: #f9f8e6;
   --color-text: #191919;
   --color-text-light: #5a5a5a;

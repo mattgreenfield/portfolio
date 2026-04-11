@@ -31,7 +31,7 @@
     );
   }
 
-  .theme--fugio {
+  /* .theme--fugio {
     --color-secondary: #143b58;
     --gradient-start: var(--color-secondary);
     --gradient-end: #c79041;
@@ -46,7 +46,7 @@
       #e8e8e8 40%,
       #e8e8e8 100%
     );
-  }
+  } */
 
   .theme--yellow {
     --color-secondary: #fdbb2d;
@@ -61,7 +61,7 @@
     --gradient-end: #ffd1ff;
   }
 
-  .theme--beach {
+  /* .theme--beach {
     --color-secondary: #edb013;
     --gradient-start: #146887;
     --gradient-end: #edb013;
@@ -75,7 +75,7 @@
       #e8e8e8 10px,
       #e8e8e8 100%
     );
-  }
+  } */
 
   .theme--dark {
     --color-page-bg: #232323;
@@ -88,6 +88,7 @@
   }
 
   .theme--franz {
+    --font-heading: "Times New Roman", "Times", serif;
     --color-page-bg: #292929;
     --color-text: #f9f8e6;
     --color-text-light: #f9f8e6;

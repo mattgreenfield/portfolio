@@ -1,8 +1,8 @@
 ---
-title: 'Sass'
+title: "Sass"
 excerpt: My thoughts on Sass and how I'm using it in my projects.
-date: '2014-05-18'
-path: '/blog/learning-sass'
+date: "2014-05-18"
+path: "/blog/learning-sass"
 image: null
 ---
 

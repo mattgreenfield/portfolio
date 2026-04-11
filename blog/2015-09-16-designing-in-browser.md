@@ -1,8 +1,8 @@
 ---
 title: "Designing 'in the browser'"
 excerpt: Browsers are great for rapid prototyping, but I like to take a step back now and again.
-path: '/blog/design-browser'
-date: '2015-09-16'
+path: "/blog/design-browser"
+date: "2015-09-16"
 image: null
 ---
 

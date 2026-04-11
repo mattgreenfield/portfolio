@@ -20,6 +20,33 @@ a.card {
 
 .card.follow-cursor {
   transform: rotate(calc(var(--pos-y) * 0.1deg));
-  box-shadow: calc(var(--pos-x) * -1px) calc(var(--pos-y) * -1px) 0
-    var(--color-secondary);
+  box-shadow: calc(var(--pos-x) * -1px) calc(var(--pos-y) * -1px) 0 var(--color-secondary);
+}
+
+.paper-card {
+  margin-inline: auto;
+  max-width: 78rem;
+  border: 1px solid rgb(17 24 39 / 0.15);
+  border-radius: 1.2rem;
+  padding: clamp(1rem, 2vw, 2.1rem);
+  color: #1c2430;
+  background: #fff;
+  box-shadow:
+    0 32px 62px rgb(15 23 42 / 0.16),
+    0 5px 16px rgb(15 23 42 / 0.08);
+}
+
+.paper-card--flush {
+  padding: 0;
+  overflow: hidden;
+}
+
+@media print {
+  .paper-card {
+    border: 0;
+    border-radius: 0;
+    padding: 0;
+    box-shadow: none;
+    background: white;
+  }
 }

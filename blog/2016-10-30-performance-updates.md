@@ -1,7 +1,7 @@
 ---
 title: Improving page speed in the Create application
-path: '/blog/create-performance'
-date: '2016-10-30'
+path: "/blog/create-performance"
+date: "2016-10-30"
 image: null
 ---
 

@@ -1,88 +1,47 @@
 ---
 title: Matt Greenfield
 ---
-
-<!DOCTYPE html>
+<!doctype html>
 <html
   lang="en"
   class="theme"
-  x-data="{
-    selectedTech: [],
-    theme: 'default',
-    themes: [
-      'blue', 
-      'red',
-      'fugio',
-      'yellow',
-      'pink',
-      'beach',
-      'dark',
-      'franz',
-    ],
-    handleClick() {
-      const newTheme = this.pickRandomTheme();
-      if (newTheme) {
-        this.theme = newTheme;
-        localStorage.setItem('theme', newTheme)
-      }
-    },
-    pickRandomTheme() {
-      const currentThemeIndex = this.themes.indexOf(this.theme);
-      let newIndex = Math.floor(Math.random() * this.themes.length);
-      
-      if (currentThemeIndex === newIndex) {
-        this.pickRandomTheme();
-        return false;
-      }
-      return this.themes[newIndex];
-    },
-    init() {
-      // NOTE: Remove the theme classes that were added before Alpine loaded, Alpine will add them back
-      const classes = [...document.documentElement.classList].filter((c) => !c.startsWith('theme--'));
-      document.documentElement.classList = classes;
-
-      const theme = localStorage.getItem('theme');
-      if (theme) { this.theme = theme; }
-    }
-  }"
+  x-data="siteTheme"
   x-bind:class="{ [`theme--${theme}`]: true }"
 >
   <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>{{ title }} | Matt Greenfield</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>
+      {{ title }}
+      | Matt Greenfield
+    </title>
 
     <meta
       name="description"
       content="Matt Greenfield is a Frontend web developer from Brighton, UK. This website showcases his work."
-    />
+    >
 
     <link
       rel="stylesheet"
       href="/assets/styles/index.css?v={{ pkg.version }}"
-    />
-    <script>
-      const theme = localStorage.getItem("theme");
-      if (theme) {
-        document.documentElement.classList.add(`theme--${theme}`);
-      }
-    </script>
+    >
+    <script src="/assets/scripts/alpine.js?v={{ pkg.version }}"></script>
     <script src="//unpkg.com/alpinejs" defer></script>
 
     <!-- favicon -->
-    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
-    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
-    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
-    <link rel="manifest" href="/site.webmanifest" />
-    <link rel="mask-icon" href="/safari-pinned-tab.svg" color="#5bbad5" />
-    <meta name="msapplication-TileColor" content="#da532c" />
-    <meta name="theme-color" content="#ffffff" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+    <link rel="manifest" href="/site.webmanifest">
+    <link rel="mask-icon" href="/safari-pinned-tab.svg" color="#5bbad5">
+    <meta name="msapplication-TileColor" content="#da532c">
+    <meta name="theme-color" content="#ffffff">
   </head>
   <body class="font-sans border-b border-transparent">
     <div class="page">
       <header class="header mb-10">
-        <a aria-label="Matt Greenfield." class="header__logo" href="/"
-          ><svg
+        <a aria-label="Matt Greenfield." class="header__logo" href="/">
+          <svg
             viewBox="0 0 240 86"
             xmlns="http://www.w3.org/2000/svg"
             width="100%"
@@ -126,8 +85,8 @@ title: Matt Greenfield
     </div>
     <footer class="site-footer">
       <div>
-        <a aria-label="Matt Greenfield." class="block w-44 mb-4" href="/"
-          ><svg
+        <a aria-label="Matt Greenfield." class="block w-44 mb-4" href="/">
+          <svg
             viewBox="0 0 240 86"
             xmlns="http://www.w3.org/2000/svg"
             width="100%"
@@ -140,8 +99,7 @@ title: Matt Greenfield
           </svg>
         </a>
         <div class="print:hidden text-base">
-          Made with 11ty, Tailwind, and AlpineJs. Hosted on Netlify. Developed
-          on Codesandbox.
+          Made with 11ty, Tailwind, and AlpineJs. Hosted on Netlify.
         </div>
         <small>© {% year %} Matt Greenfield</small>
       </div>
@@ -165,18 +123,7 @@ title: Matt Greenfield
           >
         </li>
         <li class="text-lg sm:text-right font-semibold">
-          <a
-            target="__blank"
-            class="link"
-            href="https://www.strava.com/athletes/175413"
-          >
-            Strava</a
-          >
-        </li>
-        <li class="text-lg sm:text-right font-semibold">
-          <a href="mailto:gmattgreenfield@gmail.com" class="link">
-            gmattgreenfield@gmail.com
-          </a>
+          <a href="mailto:gmattgreenfield@gmail.com" class="link"> gmattgreenfield@gmail.com </a>
         </li>
       </ul>
     </footer>

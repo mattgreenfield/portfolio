@@ -1,7 +1,7 @@
 ---
 title: Reducing CSS file size in Magento 2 sites
-path: '/blog/magento-css'
-date: '2017-10-04'
+path: "/blog/magento-css"
+date: "2017-10-04"
 ---
 
 Magento 2 doesn't make reusable CSS easy. Multiple modules may recreate components but using differnt classes, we end up with duplicate code.
