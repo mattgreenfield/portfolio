@@ -9,7 +9,7 @@
   --text-lead: clamp(1.125rem, 1.03rem + 0.4vw, 1.5rem);
 
   --heading-xl-min: 3rem;
-  --heading-xl-max: 8rem;
+  --heading-xl-max: 7rem;
   --heading-xl: clamp(
     var(--heading-xl-min),
     calc(
@@ -42,10 +42,37 @@
   small {
     font-size: var(--text-small);
   }
+
+  button {
+    border: 0;
+    background: none;
+    padding: 0;
+    font-family: inherit;
+    color: inherit;
+    font-size: inherit;
+  }
+
+  ::selection {
+    background: var(--color-secondary);
+    color: white;
+  }
+
+  code,
+  pre {
+    background: #333;
+    color: white;
+  }
+
+  pre {
+    padding: 20px;
+  }
+
+  code {
+    padding: 2px;
+  }
 }
 
 @layer components {
-  
   h1,
   h2,
   h3,
@@ -98,32 +125,4 @@
   .subheading {
     @apply text-xs uppercase tracking-[0.13em] text-gray-500;
   }
-}
-
-button {
-  border: 0;
-  background: none;
-  padding: 0;
-  font-family: inherit;
-  color: inherit;
-  font-size: inherit;
-}
-
-::selection {
-  background: var(--color-secondary);
-  color: white;
-}
-
-code,
-pre {
-  background: #333;
-  color: white;
-}
-
-pre {
-  padding: 20px;
-}
-
-code {
-  padding: 2px;
 }

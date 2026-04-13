@@ -3,10 +3,13 @@ tags: [React, Tailwind, RxJS]
 name: Teamed
 slug: teamed
 job: Senior frontend developer
+summary: Built multilingual React interfaces for Teamed's hiring platform across product and marketing, designing clearer flows for employers and employees in different countries.
 images: ["teamed/1.png", "teamed/2.svg", "teamed/3.png", "teamed/4.png", "teamed/5.png"]
 date: 2020-10-00
 endDate: 2021-09-00
 ---
+
+Built multilingual React interfaces for Teamed's hiring platform across product and marketing, designing clearer flows for employers and employees in different countries.
 
 As a frontend developer for Teamed, a SAAS platform that allows employers to hire people from around the world, my role was to build and design the interface for both employers and employees. I utilized React and consumed a REST API built with Ruby in order to complete this task.
 

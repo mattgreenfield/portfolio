@@ -3,10 +3,13 @@ tags: [Vue, Typescript, ChartJs, PWA, VueX, Cypress, CSS, Sass, Canvas, Storyboo
 name: StratumFive
 slug: s5
 job: Frontend developer
+summary: Built Vue and TypeScript tools for maritime software, including an offline-first PWA, large-data charting, and map overlays designed for use at sea.
 images: ["s5/1.png", "s5/2.png"]
 date: 2018-11-00
 endDate: 2020-11-00
 ---
+
+Built Vue and TypeScript tools for maritime software, including an offline-first PWA, large-data charting, and map overlays designed for use at sea.
 
 At StratumFive, I worked on software that was designed to manage large ships, specifically those that carry shipping containers. Our team built multiple products, including a PWA that could be used offline at sea. The frontend was built with VueJS and TypeScript. To ensure the reliability and safety of our software, we integrated our Cypress tests with the deployment pipeline and worked to minimize downtime.
 

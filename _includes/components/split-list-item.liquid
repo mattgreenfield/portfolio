@@ -1,0 +1,11 @@
+{%- assign component_tag = component_tag | default: 'li' -%}
+{%- assign component_class = class | default: 'cv-work-item grid items-start gap-5 border-b border-black/10 py-6 md:grid-cols-[auto_60%] md:gap-8 print:py-4' -%}
+
+<{{ component_tag }}{% if id %} id="{{ id }}"{% endif %} class="{{ component_class }}">
+  <div>
+    {{ left }}
+  </div>
+  <div>
+    {{ right }}
+  </div>
+</{{ component_tag }}>

@@ -16,13 +16,16 @@ permalink: "{% if pagination.pageNumber == 0 %}/blog/{% else %}/blog/page/{{ pag
   <ul class="border-t border-black/10">
     {%- for post in posts -%}
       {%- assign summary = post.data.excerpt | default: post.templateContent | strip_html | strip_newlines | truncatewords: 34 -%}
-      <li class="border-b border-black/10">
-        <a class="blog-story-link block py-8 no-underline transition-colors sm:py-10" href="{{ post.url }}">
-          <h2 class="heading-2">{{ post.data.title }}</h2>
-          <p class="mb-3 max-w-4xl text-lg leading-relaxed sm:text-xl">{{ summary }}</p>
-          <p class="text-base text-gray-600">{{ post.date | date }}</p>
-        </a>
-      </li>
+      {%- capture blog_list_left -%}
+      <h2 class="heading-3 mb-0">
+        <a class="no-underline hover:underline" href="{{ post.url }}">{{ post.data.title }}</a>
+      </h2>
+      {%- endcapture -%}
+      {%- capture blog_list_right -%}
+      <p class="mb-3 max-w-4xl text-lg leading-relaxed sm:text-xl">{{ summary }}</p>
+      <p class="text-base text-gray-600">{{ post.date | date }}</p>
+      {%- endcapture -%}
+      {% include "components/split-list-item.liquid", left: blog_list_left, right: blog_list_right %}
     {%- endfor -%}
   </ul>
 

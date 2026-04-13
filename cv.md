@@ -7,52 +7,58 @@ templateEngineOverride: liquid
 {%- capture cv_content -%}
 
 <article class="cv-shell">
-    <header class="cv-shell__toolbar">
-        <div class="cv-shell__title">
+    <header class="cv-shell__toolbar print:hidden">
+        <div class="flex items-center gap-4">
             <span class="cv-shell__icon" aria-hidden="true">⌂</span>
             <div>
-                <h1 class="heading-5">Matt Greenfield CV</h1>
-                <p class="cv-shell__subtitle">Senior Frontend Developer</p>
+                <h1 class="heading-5 mb-0">Matt Greenfield CV</h1>
+                <p class="text-base text-gray-600">Senior Frontend Developer</p>
             </div>
         </div>
-        <div class="cv-shell__actions print:hidden">
+        <div class="flex flex-wrap items-center gap-2 sm:justify-end">
             {% include "components/button.liquid", type: "button", onclick: "window.print()", class: "cv-shell__action", label: "Print" %}
         </div>
     </header>
 
     <div class="cv-shell__content">
-        <section class="cv-shell__split">
-            <section class="cv-keyfinding">
-                {% include "components/badge.liquid", label: "Key Finding #2" %}
-                <p>I am an experienced frontend developer who has worked with React and Vue (both with Typescript). I like working in small, collaborative teams alongside design and UX.</p>
-                <p>Participants place enormous trust in recommendations from friends, family, and trusted colleagues, especially those who share similar styles of working and values.</p>
-                <p>This is why I focus on clarity, strong collaboration, and practical outcomes over process theatre.</p>
+        <section class="grid gap-8 border-b border-black/10 pb-8 md:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] md:gap-10 print:pb-0 print:border-0">
+            <section class="space-y-4">
+                <div class="print:hidden">
+                {% include "components/badge.liquid", label: "About me" %}
+                </div>
+                <p>I build fast, scalable frontend systems and the products they power. I’m comfortable working without a perfect brief, taking ownership of outcomes and turning ideas into production-ready features.</p>
+                <p>I enjoy working as a product engineer, partnering closely with design and product to shape solutions, test ideas, and improve user outcomes. More recently, I’ve been exploring AI-assisted and agentic development workflows to speed up iteration and enable teams to experiment more effectively.</p>
             </section>
-
-            <section class="cv-quote">
+            <section class="font-sans print:hidden md:border-l md:border-black/10 md:pl-8">
                 <div class="cv-quote__mark" aria-hidden="true">❝</div>
-                <p>I honestly believe social media influences and recommendations from friends, family, and trusted peers play a really big role in decision making.</p>
-                <p>It matters even more when people share similar challenges, goals, and context. That kind of advice is actually real and specific.</p>
+                <p class="heading-2 leading-tight">Use the platform, question everything and put the user first.</p>
             </section>
         </section>
 
-        <section class="cv-work-list">
-            <h2 id="work-history" class="heading-2">Work History</h2>
+        <section>
+            <h2 id="work-history" class="heading-2 print:mt-0">Work History</h2>
             <ul class="divide-y">
             {%- for job in collections.job reversed -%}
-                <li class="grid gap-5 border-b border-black/10 py-6 md:grid-cols-[auto_60%] md:gap-8 items-start" id="{{ job.data.slug }}">
+                {%- if job.data.slug and job.data.name -%}
+                    {%- capture cv_work_left -%}
                     <div class="flex items-center gap-3">
                         {%- assign filename = "assets/images/" | append: job.data.slug | append: '.png' -%}
                         {%- capture alt -%}The {{ job.data.name }} logo{%- endcapture -%}
                         <div class="cv-story-logo-media">
                             {%- image filename, alt, '180px' -%}
                         </div>
-                        <h3 class="heading-3 mb-0">{{ job.data.name }}</h3>
+                        <h3 class="heading-3 mb-0 print:mt-0">{{ job.data.name }}</h3>
                     </div>
-                    <div>
-                        <p>{{ job.templateContent | strip_html | strip_newlines | truncatewords: 34 }}</p>
-                         <p class="subheading">{{ job.data.job }} · {{ job.date | date }} - {% if job.data.endDate %}{{ job.data.endDate | date }}{% else %}present{% endif %}</p>
-                        {% include "components/button.liquid", type: "button", class: "cv-shell__action", onclick: "this.closest('.cv-work-item').querySelector('dialog').showModal()", label: "More details" %}
+                    {%- endcapture -%}
+
+                    {%- capture cv_work_right -%}
+                    <div class="space-y-4">
+                        {%- assign cv_job_summary = job.data.summary | default: job.templateContent | strip_html | strip_newlines -%}
+                        <p>{{ cv_job_summary }}</p>
+                        <p class="subheading print:mb-0">{{ job.data.job }} · {{ job.date | date }} - {% if job.data.endDate %}{{ job.data.endDate | date }}{% else %}present{% endif %}</p>
+                        <div class="print:hidden">
+                        {% include "components/button.liquid", type: "button", onclick: "this.closest('.cv-work-item').querySelector('dialog').showModal()", label: "More details" %}
+                        </div>
                     </div>
 
                     <dialog class="cv-modal m-auto inset-0 max-h-[calc(100vh-2.5rem)] w-[min(52rem,calc(100vw-2rem))] rounded-[18px] border border-black/15 bg-[var(--color-page-bg)] p-0 text-[var(--color-text)]" onclick="if (event.target === this) this.close()">
@@ -80,12 +86,15 @@ templateEngineOverride: liquid
                             {%- endif -%}
                         </article>
                     </dialog>
-                </li>
+                    {%- endcapture -%}
+
+                {% include "components/split-list-item.liquid", id: job.data.slug, left: cv_work_left, right: cv_work_right %}
+                {%- endif -%}
             {%- endfor -%}
             </ul>
         </section>
 
-        <section class="cv-meta">
+        <section class="grid gap-8 pb-2 print:grid-cols-[auto_1fr] md:grid-cols-[auto_1fr] md:gap-10">
             <section>
                 <h2 id="contact-info" class="heading-3">Contact</h2>
                 <ul class="cv-contact-list">
@@ -98,15 +107,20 @@ templateEngineOverride: liquid
 
             <section>
                 <h2 class="heading-3">Core Skills</h2>
-                <ul class="cv-skill-list" aria-label="Core skills">
-                    <li>React</li>
-                    <li>Vue</li>
-                    <li>Typescript</li>
-                    <li>Design Systems</li>
-                    <li>Accessibility</li>
-                    <li>Performance</li>
-                    <li>Unit Testing</li>
-                    <li>Mentoring</li>
+                <ul class="flex flex-wrap gap-x-2 gap-y-3">
+                    <li class="badge">TypeScript</li>
+                    <li class="badge">React</li>
+                    <li class="badge">Performance Optimization</li>
+                    <li class="badge">Vue</li>
+                    <li class="badge">Design Systems</li>
+                    <li class="badge">Preact</li>
+                    <li class="badge">Component Architecture</li>
+                    <li class="badge">Experimentation</li>
+                    <li class="badge">Multi-tenant Frontends</li>
+                    <li class="badge">Analytics</li>
+                    <li class="badge">CI/CD</li>
+                    <li class="badge">Developer Tooling</li>
+                    <li class="badge">AI-assisted Development</li>
                 </ul>
             </section>
         </section>

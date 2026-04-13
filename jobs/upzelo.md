@@ -3,11 +3,14 @@ tags: [Vue 3, Laravel, Cypress, Tailwind]
 name: Upzelo
 slug: upzelo
 job: Senior frontend developer
+summary: First frontend hire at Upzelo, building the component library, documenting reusable patterns, and rebuilding complex product UI in Vue across three codebases.
 images:
   ["upzelo/1.jpg", "upzelo/2.jpg", "upzelo/3.jpg", "upzelo/4.jpg", "upzelo/5.jpg", "upzelo/6.jpg"]
 date: 2021-09-00
-endDate: null
+endDate: 2022-12-05
 ---
+
+First frontend hire at Upzelo, building the component library, documenting reusable patterns, and rebuilding complex product UI in Vue across three codebases.
 
 As the first frontend hire at the company, I was brought on to build out a component library that had been designed in Figma. This project was a success in that it allowed the business to work at a fast pace and iterate on the product. I was responsible for regularly updating the components to ensure they were fit for purpose and easy to use.
 

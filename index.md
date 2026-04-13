@@ -49,18 +49,62 @@
 }
 ---
 
-<div class="space-y-10 lg:space-y-28 md:space-y-12">
-<header
-class="mb-52 mt-10 text-center sm:mt-20 mx-auto max-w-xl"
-x-data="homeHero"
-@scroll.window.throttle.16ms="handleScroll"
->   
-    <h1 class="heading-xl font-black">Welcome <br/> to Matt</h1>
-    <p class="max-w-5xl mx-auto mb-8">I like working in small, collaborative teams, working alongside design and UX departments in component-driven, Agile workflows. I’m that guy that actually enjoys writing CSS!</p>
+<div class="space-y-16 lg:space-y-56 md:space-y-32">
+<header class="mt-8 sm:mt-12">   
+    <h1 class="heading-1 max-w-2xl mb-4">I build products on the web. With a focus on simplicity, performance, and continuous improvement.</h1>
+    <div>
+    {% include "components/button.liquid", href: "/cv", label: "View CV" %}
+    </div>
 </header>
 
+<section class="grid gap-4 sm:gap-5 lg:grid-cols-3 lg:gap-8">
+    <a href="/blog" class="large-nav__item bg-red">
+        <div class="absolute font-black text-9xl">
+            <p>MASSIVE WORDS</p>
+            <p>MASSIVE WORDS</p>
+            <p>MASSIVE WORDS</p>
+        </div>
+        <span class="subheading p-4">Blog</span>
+    </a>
+    <a href="/cv" class="large-nav__item bg-green">
+        <ul class="grid gap-2 grid-cols-3 absolute top-1/2 -translate-y-1/2 left-0 p-12">
+        {%- for job in collections.job reversed -%}
+            {%- if job.data.slug and job.data.name -%}
+            <li id="{{ job.data.slug }}">
+                {%- assign filename = "assets/images/" | append: job.data.slug | append: '.png' -%}
+                {%- capture alt -%}The {{ job.data.name }} logo{%- endcapture -%}
+                {%- image filename, alt, '180px' -%}
+            </li>
+            {%- endif -%}
+        {%- endfor -%}
+        </ul>
+        <span class="subheading p-4">Jobs</span>
+    </a>
+    <a href="/hobbies" class="large-nav__item bg-blue">
+        <span class="subheading p-4">Hobbies</span>
+    </a>
+</section>
+
+<section class="relative">
+    <!-- <h2 class="heading-xl ">I like to:</h2> -->
+    <ul class="relative z-10 uppercase">
+    {%- for item in rules -%}
+    {%- assign item_margin_left = '0ch' -%}
+    {%- case forloop.index0 -%}
+        {%- when 1 -%}{%- assign item_margin_left = '12ch' -%}
+        {%- when 2 -%}{%- assign item_margin_left = '3.5ch' -%}
+        {%- when 4 -%}{%- assign item_margin_left = '11.5ch' -%}
+        {%- when 6 -%}{%- assign item_margin_left = '4ch' -%}
+    {%- endcase -%}
+    <li class="heading-xl inline-block" style="margin-bottom: 0; font-weight: 900; line-height: 0.9; margin-left: {{ item_margin_left }};">
+        {{ item.title }}.
+    </li>
+    {%- endfor -%}
+    </ul>
+</section>
+<!-- 
 <section data-rules-section class="relative">
-    <h2>My Rules and Philosophies</h2>
+    <h2 class="heading-xl ">I like to:</h2>
     <ul class="relative z-10 flex flex-col">
     {%- for item in rules -%}
     <li data-rule-item class="max-w-lg my-28 even:self-end">
@@ -70,31 +114,5 @@ x-data="homeHero"
     </li>
     {%- endfor -%}
     </ul>
-</section>
-
-<section aria-label="Primary sections" class="grid gap-4 sm:gap-5 lg:grid-cols-3 lg:gap-8">
-    <a href="/blog" class="large-nav__item bg-red">
-        <div class="absolute font-black text-9xl">
-            <p>MASSIVE WORDS</p>
-            <p>MASSIVE WORDS</p>
-            <p>MASSIVE WORDS</p>
-        </div>
-        <span class="subheading">Blog</span>
-    </a>
-    <a href="/cv" class="large-nav__item bg-green">
-        <ul class="grid gap-2 grid-cols-3 absolute top-1/2 -translate-y-1/2 left-0 p-12">
-        {%- for job in collections.job reversed -%}
-            <li id="{{ job.data.slug }}">
-                {%- assign filename = "assets/images/" | append: job.data.slug | append: '.png' -%}
-                {%- capture alt -%}The {{ job.data.name }} logo{%- endcapture -%}
-                {%- image filename, alt, '180px' -%}
-            </li>
-        {%- endfor -%}
-        </ul>
-        <span class="subheading">Jobs</span>
-    </a>
-    <a href="/hobbies" class="large-nav__item bg-blue">
-        <span class="subheading">Hobbies</span>
-    </a>
-</section>
+</section> -->
 </div>

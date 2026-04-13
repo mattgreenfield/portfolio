@@ -1,2 +1,5 @@
-{%- assign component_class = class | default: 'cv-badge' -%}
+{% assign component_class = 'badge' %}
+{% if color %}
+  {% assign component_class = component_class | append: ' badge--' | append: color %}
+{% endif %}
 <span class="{{ component_class }}">{{ label }}</span>
