@@ -1,8 +1,8 @@
-{% assign component_class = 'badge' %}
+{% assign badge_class = 'badge' %}
 {% if class %}
-  {% assign component_class = component_class | append: ' ' | append: class %}
+  {% assign badge_class = badge_class | append: ' ' | append: class %}
 {% endif %}
 {% if color %}
-  {% assign component_class = component_class | append: ' badge--' | append: color %}
+  {% assign badge_class = badge_class | append: ' badge--' | append: color %}
 {% endif %}
-<span class="{{ component_class }}">{{ label }}</span>
+<span class="{{ badge_class }}">{{ label }}</span>

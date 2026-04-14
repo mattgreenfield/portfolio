@@ -1,8 +1,5 @@
 @reference "tailwindcss";
 
-.header {
-  @apply flex print:mb-2;
-}
 
 .header__logo {
   width: 180px;

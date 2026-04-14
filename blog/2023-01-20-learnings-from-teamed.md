@@ -4,6 +4,16 @@ path: "/blog/learnings-from-teamed"
 date: "2023-01-20"
 ---
 
+<article class="paper-card mb-8">
+  <p class="subheading">TL;DR</p>
+  <h2 class="heading-4">I focus product teams on the right scope so they can ship useful features quickly.</h2>
+  <ul class="space-y-2 text-lg">
+    <li><strong>Context:</strong> Small SaaS team building globally complex workflows like leave, compliance, and localisation.</li>
+    <li><strong>What this shows:</strong> I make intentional scope decisions, integrate third-party solutions pragmatically, and avoid overbuilding.</li>
+    <li><strong>Why it matters:</strong> Early-stage product teams win by solving core problems clearly, not by rebuilding every adjacent system.</li>
+  </ul>
+</article>
+
 Working in a small team on a product like Teamed, where companies hire people globally, forces you to make decisions quickly.
 
 A lot of the features you’re asked to build already exist in full systems. Payroll, contracts, leave, compliance. Each one of those can become a product on its own if you let it.

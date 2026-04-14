@@ -16,7 +16,7 @@ templateEngineOverride: liquid
             </div>
         </div>
         <div class="flex flex-wrap items-center gap-2 sm:justify-end">
-            {% include "components/button.liquid", type: "button", onclick: "window.print()", class: "cv-shell__action", label: "Print" %}
+            {% include "components/button.liquid", type: "button", x_on_click: "window.print()", class: "cv-shell__action", label: "Print" %}
         </div>
     </header>
 
@@ -26,8 +26,8 @@ templateEngineOverride: liquid
                 <div class="print:hidden">
                 {% include "components/badge.liquid", label: "About me" %}
                 </div>
-                <p>I build fast, scalable frontend systems and the products they power. I’m comfortable working without a perfect brief, taking ownership of outcomes and turning ideas into production-ready features.</p>
-                <p>I enjoy working as a product engineer, partnering closely with design and product to shape solutions, test ideas, and improve user outcomes. More recently, I’ve been exploring AI-assisted and agentic development workflows to speed up iteration and enable teams to experiment more effectively.</p>
+                <p>I’m a senior frontend developer focused on small SaaS product teams, especially where the brief is still evolving and delivery speed matters. I turn ambiguous ideas into fast, maintainable frontend systems that can keep up with product change.</p>
+                <p>My strongest work sits at the intersection of product and engineering: experimentation, performance, component architecture, and practical tooling that helps teams ship with confidence. I partner closely with design and product to move quickly without building long-term complexity.</p>
             </section>
             <section class="font-sans print:hidden md:border-l md:border-black/10 md:pl-8">
                 <div class="cv-quote__mark" aria-hidden="true">❝</div>
@@ -53,26 +53,31 @@ templateEngineOverride: liquid
 
                     {%- capture cv_work_right -%}
                     <div class="space-y-4">
+                        <p class="subheading print:mb-2">{{ job.data.job }} · {{ job.date | date }} - {% if job.data.endDate %}{{ job.data.endDate | date }}{% else %}present{% endif %}</p>
                         {%- assign cv_job_summary = job.data.summary | default: job.templateContent | strip_html | strip_newlines -%}
-                        <p>{{ cv_job_summary }}</p>
-                        <p class="subheading print:mb-0">{{ job.data.job }} · {{ job.date | date }} - {% if job.data.endDate %}{{ job.data.endDate | date }}{% else %}present{% endif %}</p>
+                        <p class="print:mb-0">{{ cv_job_summary }}</p>
                         <div class="print:hidden">
-                        {% include "components/button.liquid", type: "button", onclick: "this.closest('.cv-work-item').querySelector('dialog').showModal()", label: "More details" %}
+                        {% include "components/button.liquid", type: "button", x_on_click: "$el.closest('.cv-work-item').querySelector('dialog').showModal()", label: "More details" %}
                         </div>
                     </div>
 
-                    <dialog class="cv-modal m-auto inset-0 max-h-[calc(100vh-2.5rem)] w-[min(52rem,calc(100vw-2rem))] rounded-[18px] border border-black/15 bg-[var(--color-page-bg)] p-0 text-[var(--color-text)]" onclick="if (event.target === this) this.close()">
+                    <dialog class="cv-modal m-auto inset-0 max-h-[calc(100vh-2.5rem)] w-[min(52rem,calc(100vw-2rem))] rounded-[18px] border border-black/15 p-0" x-on:click.self="$el.close()">
                         <article class="p-5 sm:p-8">
                             <header class="mb-4 flex items-start justify-between gap-4 border-b border-black/10 pb-4">
                                 <div>
                                     <h4 class="mb-1 text-2xl">{{ job.data.name }}</h4>
-                                    <p class="text-base text-gray-600">{{ job.data.job }} · {{ job.date | date }} - {% if job.data.endDate %}{{ job.data.endDate | date }}{% else %}present{% endif %}</p>
+                                    <p class="subheading">{{ job.data.job }} · {{ job.date | date }} - {% if job.data.endDate %}{{ job.data.endDate | date }}{% else %}present{% endif %}</p>
                                 </div>
                                 <form method="dialog">
                                     <button type="submit" class="inline-flex rounded-xl border border-black/20 px-4 py-1.5 text-base transition-colors hover:bg-black/5">Close</button>
                                 </form>
                             </header>
                             <div class="space-y-4 text-lg">{{ job.templateContent }}</div>
+                            {%- if cv_related_post_url != "" -%}
+                            <p class="mt-5 text-base print:hidden">
+                                <a class="link" href="{{ cv_related_post_url }}">{{ cv_related_post_label }}</a>
+                            </p>
+                            {%- endif -%}
                             {%- if job.data.images and job.data.images.size > 0 -%}
                             <div class="mt-6 grid gap-4 sm:grid-cols-2">
                                 {%- for path in job.data.images -%}

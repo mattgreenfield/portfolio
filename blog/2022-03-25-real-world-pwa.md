@@ -4,6 +4,16 @@ path: "/blog/real-world-pwa"
 date: "2022-03-25"
 ---
 
+<article class="paper-card mb-8">
+  <p class="subheading">TL;DR</p>
+  <h2 class="heading-4">I build resilient frontends for real-world constraints, not ideal conditions.</h2>
+  <ul class="space-y-2 text-lg">
+    <li><strong>Context:</strong> Maritime product usage with poor connectivity, long sessions, and heavy data views.</li>
+    <li><strong>What this shows:</strong> I make practical trade-offs in caching, rendering, and architecture to protect reliability.</li>
+    <li><strong>Why it matters:</strong> Product teams need frontend engineers who can ship confidently when network and performance assumptions break down.</li>
+  </ul>
+</article>
+
 At StratumFive, I worked on a Vue + TypeScript PWA used on container ships.
 
 Which mostly meant dealing with bad internet, no internet, and everything in between.

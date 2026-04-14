@@ -1,9 +1,9 @@
-{%- assign component_class = class | default: '' -%}
-{%- assign component_onclick = onclick | default: '' -%}
+{%- assign button_class = class | default: '' -%}
+{%- assign button_x_on_click = x_on_click | default: '' -%}
 
 {%- if href -%}
-  {%- capture button_markup -%}<a href="{{ href }}" class="button{% if component_class != '' %} {{ component_class }}{% endif %}"><span>{{ label }}</span></a>{%- endcapture -%}
+  {%- capture button_markup -%}<a href="{{ href }}" class="button{% if button_class != '' %} {{ button_class }}{% endif %}"><span>{{ label }}</span></a>{%- endcapture -%}
 {%- else -%}
-  {%- capture button_markup -%}<button type="{{ type | default: 'button' }}" class="button{% if component_class != '' %} {{ component_class }}{% endif %}"{% if component_onclick != '' %} onclick="{{ component_onclick }}"{% endif %}><span>{{ label }}</span></button>{%- endcapture -%}
+  {%- capture button_markup -%}<button type="{{ type | default: 'button' }}" class="button{% if button_class != '' %} {{ button_class }}{% endif %}"{% if button_x_on_click != '' %} x-on:click="{{ button_x_on_click }}"{% endif %}><span>{{ label }}</span></button>{%- endcapture -%}
 {%- endif -%}
 {{- button_markup | strip_newlines -}}

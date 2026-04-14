@@ -3,7 +3,7 @@ tags: [React, Tailwind, RxJS]
 name: Teamed
 slug: teamed
 job: Senior frontend developer
-summary: Built multilingual React interfaces for Teamed's hiring platform across product and marketing, designing clearer flows for employers and employees in different countries.
+summary: Built multilingual React interfaces for Teamed's hiring platform across product and marketing, designing clearer flows for employers and employees in different countries, while balancing localisation complexity, API-driven product features, and independent delivery across both core app and marketing experiences.
 images: ["teamed/1.png", "teamed/2.svg", "teamed/3.png", "teamed/4.png", "teamed/5.png"]
 date: 2020-10-01
 endDate: 2021-09-01

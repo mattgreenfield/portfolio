@@ -88,7 +88,7 @@
   }
 
   .theme--franz {
-    --font-heading: "Times New Roman", "Times", serif;
+    /* --font-heading: serif; */
     --color-page-bg: #292929;
     --color-text: #f9f8e6;
     --color-text-light: #f9f8e6;

@@ -4,6 +4,16 @@ path: "/blog/starting-again-again"
 date: "2023-07-03"
 ---
 
+<article class="paper-card mb-8">
+  <p class="subheading">TL;DR</p>
+  <h2 class="heading-4">I build systems that survive product change, not just first release.</h2>
+  <ul class="space-y-2 text-lg">
+    <li><strong>Context:</strong> First frontend hire in a fast-moving SaaS product where priorities kept shifting.</li>
+    <li><strong>What this shows:</strong> I design component systems and workflows that make rebuilds faster instead of painful.</li>
+    <li><strong>Why it matters:</strong> Small product teams need frontend architecture that supports iteration speed without constant rewrites.</li>
+  </ul>
+</article>
+
 If you’re working on a product that’s still figuring itself out, assume you’re going to rebuild parts of the frontend.
 
 Plan for it.

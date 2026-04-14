@@ -52,8 +52,9 @@
 <div class="space-y-16 lg:space-y-56 md:space-y-32">
 <header class="mt-8 sm:mt-12">   
     <h1 class="heading-1 max-w-2xl mb-4">I build products on the web. With a focus on simplicity, performance, and continuous improvement.</h1>
-    <div>
+    <div class="flex gap-4">
     {% include "components/button.liquid", href: "/cv", label: "View CV" %}
+    {% include "components/button.liquid", href: "/blog", label: "Read ramblings" %}
     </div>
 </header>
 
@@ -85,7 +86,7 @@
     </a>
 </section>
 
-<section class="relative">
+<section class="relative max-w-full overflow-hidden">
     <!-- <h2 class="heading-xl ">I like to:</h2> -->
     <ul class="relative z-10 uppercase">
     {%- for item in rules -%}
@@ -102,17 +103,5 @@
     {%- endfor -%}
     </ul>
 </section>
-<!-- 
-<section data-rules-section class="relative">
-    <h2 class="heading-xl ">I like to:</h2>
-    <ul class="relative z-10 flex flex-col">
-    {%- for item in rules -%}
-    <li data-rule-item class="max-w-lg my-28 even:self-end">
-        <h3 class="heading-1">{{ item.title }}</h3>
-        <p class="heading-3">{{ item.quote }}</p>
-        <p>{{ item.description }}</p>
-    </li>
-    {%- endfor -%}
-    </ul>
-</section> -->
+
 </div>

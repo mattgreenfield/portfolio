@@ -1,10 +1,10 @@
-{%- assign component_tag = component_tag | default: 'div' -%}
-{%- assign component_class = class | default: 'paper-card' -%}
-{%- assign component_flush = flush | default: false -%}
-{%- if component_flush == true or component_flush == 'true' -%}
-  {%- assign component_class = component_class | append: ' paper-card--flush' -%}
+{%- assign card_tag = card_tag | default: component_tag | default: 'div' -%}
+{%- assign card_class = class | default: 'paper-card' -%}
+{%- assign card_flush = flush | default: false -%}
+{%- if card_flush == true or card_flush == 'true' -%}
+  {%- assign card_class = card_class | append: ' paper-card--flush' -%}
 {%- endif -%}
 
-<{{ component_tag }} class="{{ component_class }}">
+<{{ card_tag }} class="{{ card_class }}">
   {{ content }}
-</{{ component_tag }}>
+</{{ card_tag }}>
