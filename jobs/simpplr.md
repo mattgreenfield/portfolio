@@ -4,8 +4,8 @@ name: Simpplr
 slug: simpplr
 job: Frontend developer
 summary: Built React dashboards at Simpplr, worked closely with design in Storybook, and later contributed to shared GraphQL components across web and React Native.
-date: 2017-10-00
-endDate: 2018-11-00
+date: 2017-10-01
+endDate: 2018-11-01
 ---
 
 Built React dashboards at Simpplr, worked closely with design in Storybook, and later contributed to shared GraphQL components across web and React Native.

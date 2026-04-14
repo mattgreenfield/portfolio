@@ -1,5 +1,5 @@
 ---
-title: Learnings from Teamed 
+title: Learnings from Teamed
 path: "/blog/learnings-from-teamed"
 date: "2023-01-20"
 ---

@@ -4,7 +4,7 @@ path: "/blog/gatsby-portfolio"
 date: "2019-01-04"
 ---
 
-Well it wouldn't be a new year without a new portfolio site design from me! But this time I've completly rewritten the code from the ground up.
+Well it wouldn't be a new year without a new portfolio site design from me! But this time I've completely rewritten the code from the ground up.
 
 Here's how and why I'm using [Gatsby](https://www.gatsbyjs.org/) to build the site and hosting it on [Netlify](https://www.netlify.com/).
 
@@ -19,8 +19,8 @@ Some frameworks make it so hard to get something to render on the page, that you
 
 ## Why Netlify
 
-I'd long used github pages to host my site but unfortnatley it doesn't work with Gatsby (although it may be able to serve the compiled code?).
-Netlify is great becuase it works with Gatsby. In fact it it's optimized for it.
-Just like with github pages, netlify will build my portfolio whenever I push to the master git branch.
+I'd long used GitHub Pages to host my site but unfortunately it doesn't work with Gatsby (although it may be able to serve the compiled code?).
+Netlify is great because it works with Gatsby. In fact it's optimized for it.
+Just like with GitHub Pages, Netlify will build my portfolio whenever I push to the master git branch.
 
 It also removes the need for cloudflare as it handles SSL and asset caching. More info here https://www.netlify.com/blog/2017/03/28/why-you-dont-need-cloudflare-with-netlify/

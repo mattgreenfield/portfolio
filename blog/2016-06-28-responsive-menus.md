@@ -6,7 +6,7 @@ date: "2016-06-28"
 image: null
 ---
 
-In my day to day job I work at [Create](www.create.net), a CMS used by thousands of people.
+In my day-to-day job I work at [Create](https://www.create.net), a CMS used by thousands of people.
 
 We have a problem - users can add as many items to their website navigation as they like, and there's not always room for that many menu items.
 So we need to educate the users on making a site navigation that is user friendly and... fits.

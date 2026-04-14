@@ -8,6 +8,8 @@
     "dev": "npm run build:scripts && npx @11ty/eleventy --serve",
     "test": "echo \"Error: no test specified\" && exit 1",
     "lint": "eslint .",
+    "lint:content": "node scripts/lint-content.mjs && npm run lint:content:markdown",
+    "lint:content:markdown": "prettier --check \"**/*.md\"",
     "build:scripts": "tsc -p tsconfig.scripts.json",
     "typecheck": "tsc --noEmit",
     "format": "prettier . --write --ignore-unknown"

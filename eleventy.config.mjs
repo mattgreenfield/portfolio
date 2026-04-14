@@ -16,11 +16,10 @@ async function imageShortcode(src, alt, sizes = null) {
     sizes,
     loading: "lazy",
     decoding: "async",
-    whitespaceMode: "inline",
   };
 
   // You bet we throw an error on missing alt in `imageAttributes` (alt="" works okay)
-  return Image.generateHTML(metadata, imageAttributes);
+  return Image.generateHTML(metadata, imageAttributes, { whitespaceMode: "inline" });
 }
 
 export default function (eleventyConfig) {
@@ -41,7 +40,7 @@ export default function (eleventyConfig) {
 
   // Date formating
   eleventyConfig.addFilter("date", function (date, format = "LLL yyyy") {
-    return DateTime.fromJSDate(date).plus({ days: 1 }).toFormat(format);
+    return DateTime.fromJSDate(date).toFormat(format);
   });
   eleventyConfig.addShortcode("year", () => `${new Date().getFullYear()}`);
 

@@ -21,9 +21,9 @@ templateEngineOverride: liquid
   <article >
     <h2 class="heading-2">Socials</h2>
     <ul class="mt-4 space-y-2 text-lg">
-      <li><a class="link" target="__blank" href="https://github.com/mattgreenfield">Github</a></li>
-      <li><a class="link" target="__blank" href="https://www.linkedin.com/in/matt-greenfield-43737653/">LinkedIn</a></li>
-      <li><a class="link" target="__blank" href="https://www.strava.com/athletes/175413">Strava</a></li>
+      <li><a class="link" target="_blank" rel="noopener noreferrer" href="https://github.com/mattgreenfield">Github</a></li>
+      <li><a class="link" target="_blank" rel="noopener noreferrer" href="https://www.linkedin.com/in/matt-greenfield-43737653/">LinkedIn</a></li>
+      <li><a class="link" target="_blank" rel="noopener noreferrer" href="https://www.strava.com/athletes/175413">Strava</a></li>
       <li><a class="link" href="mailto:gmattgreenfield@gmail.com">Email</a></li>
     </ul>
   </article>
