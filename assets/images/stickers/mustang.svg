@@ -1,0 +1,172 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 319 868" width="319" height="868">
+  <title>Offset guitar sticker</title>
+  <defs>
+    <pattern id="tortoise" width="32" height="32" patternUnits="userSpaceOnUse">
+        <rect width="32" height="32" fill="#a82a1e" />
+        <ellipse cx="8" cy="7" rx="7" ry="4" transform="rotate(22 8 7)" fill="#6e160f" opacity="0.85" />
+        <ellipse cx="24" cy="13" rx="8" ry="4.5" transform="rotate(-16 24 13)" fill="#d15024" opacity="0.7" />
+        <ellipse cx="12" cy="24" rx="7.5" ry="4" transform="rotate(30 12 24)" fill="#df7a32" opacity="0.55" />
+        <ellipse cx="26" cy="28" rx="5.5" ry="3.5" fill="#63140d" opacity="0.85" />
+        <circle cx="17" cy="14" r="2.8" fill="#ea9345" opacity="0.5" />
+        <circle cx="5" cy="18" r="2" fill="#5e120b" opacity="0.8" />
+      </pattern>
+  </defs>
+  <g>
+        <rect x="75" y="476" width="12" height="9" rx="3" fill="#cdd4d0" stroke="#1d2620" stroke-width="3.5" />
+        <rect x="155" y="809" width="14" height="9" rx="3" fill="#cdd4d0" stroke="#1d2620" stroke-width="3.5" />
+
+        <g stroke="#1d2620" stroke-width="3.4" stroke-linejoin="round">
+          <line x1="143" y1="88" x2="155" y2="93" stroke-width="4.5" />
+          <ellipse cx="137" cy="85" rx="9" ry="6.5" transform="rotate(-24 137 85)" fill="#f7f2e3" />
+          <line x1="138" y1="107" x2="150" y2="112" stroke-width="4.5" />
+          <ellipse cx="132" cy="104" rx="9" ry="6.5" transform="rotate(-24 132 104)" fill="#f7f2e3" />
+          <line x1="133" y1="126" x2="145" y2="131" stroke-width="4.5" />
+          <ellipse cx="127" cy="123" rx="9" ry="6.5" transform="rotate(-24 127 123)" fill="#f7f2e3" />
+          <line x1="128" y1="145" x2="140" y2="150" stroke-width="4.5" />
+          <ellipse cx="122" cy="142" rx="9" ry="6.5" transform="rotate(-24 122 142)" fill="#f7f2e3" />
+          <line x1="123" y1="164" x2="135" y2="169" stroke-width="4.5" />
+          <ellipse cx="117" cy="161" rx="9" ry="6.5" transform="rotate(-24 117 161)" fill="#f7f2e3" />
+          <line x1="118" y1="183" x2="130" y2="188" stroke-width="4.5" />
+          <ellipse cx="112" cy="180" rx="9" ry="6.5" transform="rotate(-24 112 180)" fill="#f7f2e3" />
+        </g>
+
+        <path d="M 136 212 C 129 207, 121 198, 122 188 L 150 76 C 154 61, 165 53, 179 53 C 194 53, 204 65, 203 80 C 202 95, 190 105, 185 116 C 181 126, 186 138, 192 150 C 198 163, 203 176, 199 186 C 195 196, 180 202, 171 212 Z"
+              fill="#eab96b" stroke="#1d2620" stroke-width="5.5" stroke-linejoin="round" />
+        <path d="M 183 56 C 194 59, 201 69, 200 81 C 198 95, 187 104, 182 116 C 178 126, 183 138, 189 150 C 195 163, 199 175, 196 184 C 193 192, 181 198, 172 206 C 179 194, 184 185, 182 170 C 179 154, 173 141, 175 123 C 177 104, 189 92, 189 77 C 189 67, 186 60, 183 56 Z"
+              fill="#d29c46" opacity="0.65" />
+        <path d="M 136 212 C 129 207, 121 198, 122 188 L 150 76 C 154 61, 165 53, 179 53 C 194 53, 204 65, 203 80 C 202 95, 190 105, 185 116 C 181 126, 186 138, 192 150 C 198 163, 203 176, 199 186 C 195 196, 180 202, 171 212 Z"
+              fill="none" stroke="#1d2620" stroke-width="5.5" stroke-linejoin="round" />
+
+        <g fill="#e5ece8" stroke="#1d2620" stroke-width="2.8">
+          <circle cx="163" cy="91" r="4.8" />
+          <circle cx="158" cy="110" r="4.8" />
+          <circle cx="153" cy="129" r="4.8" />
+          <circle cx="148" cy="148" r="4.8" />
+          <circle cx="143" cy="167" r="4.8" />
+          <circle cx="138" cy="186" r="4.8" />
+        </g>
+        <g fill="#1d2620">
+          <circle cx="163" cy="91" r="1.8" />
+          <circle cx="158" cy="110" r="1.8" />
+          <circle cx="153" cy="129" r="1.8" />
+          <circle cx="148" cy="148" r="1.8" />
+          <circle cx="143" cy="167" r="1.8" />
+          <circle cx="138" cy="186" r="1.8" />
+        </g>
+        <rect x="163" y="150" width="11" height="7" rx="2" fill="#e5ece8" stroke="#1d2620" stroke-width="2.4" />
+
+        <path d="M 136 530 C 122 508, 101 486, 80 487 C 64 488, 59 509, 60 532 C 61 561, 79 590, 79 614 C 79 640, 56 672, 49 710 C 43 746, 51 779, 82 796 C 116 814, 198 815, 236 792 C 267 773, 274 740, 267 706 C 260 676, 239 662, 239 644 C 239 624, 257 596, 256 565 C 255 540, 244 528, 228 532 C 210 537, 193 552, 179 552 Z"
+              fill="#e9f0e7" stroke="#1d2620" stroke-width="6" stroke-linejoin="round" />
+        <path d="M 244 532 C 253 539, 256 551, 255 566 C 254 596, 238 624, 238 644 C 238 662, 259 677, 266 706 C 272 739, 265 771, 236 789 C 202 810, 128 811, 88 796 C 126 802, 192 800, 224 778 C 252 759, 257 732, 249 704 C 241 677, 224 662, 224 643 C 224 622, 241 595, 241 564 C 241 548, 238 538, 234 533 Z"
+              fill="#c5d2c5" />
+        <path d="M 65 696 C 55 724, 56 756, 74 776" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round" opacity="0.85" />
+        <path d="M 136 530 C 122 508, 101 486, 80 487 C 64 488, 59 509, 60 532 C 61 561, 79 590, 79 614 C 79 640, 56 672, 49 710 C 43 746, 51 779, 82 796 C 116 814, 198 815, 236 792 C 267 773, 274 740, 267 706 C 260 676, 239 662, 239 644 C 239 624, 257 596, 256 565 C 255 540, 244 528, 228 532 C 210 537, 193 552, 179 552 Z"
+              fill="none" stroke="#1d2620" stroke-width="6" stroke-linejoin="round" />
+
+        <path d="M 136 538 C 122 544, 109 565, 105 596 C 101 624, 102 652, 114 676 C 122 691, 134 694, 152 694 L 192 694 C 202 694, 206 686, 206 676 C 206 654, 214 630, 226 604 C 238 578, 242 554, 232 546 C 224 540, 212 550, 198 558 C 188 564, 180 562, 177 556 Z"
+              fill="url(#tortoise)" stroke="#1d2620" stroke-width="4.2" stroke-linejoin="round" />
+
+        <g stroke="#1d2620" stroke-width="2.6">
+          <rect x="111" y="608" width="9" height="22" rx="2.5" fill="#e5ece8" />
+          <rect x="113" y="614" width="5" height="9" rx="1" fill="#1d2620" />
+          <rect x="111" y="638" width="9" height="22" rx="2.5" fill="#e5ece8" />
+          <rect x="113" y="644" width="5" height="9" rx="1" fill="#1d2620" />
+        </g>
+
+        <g fill="#f7f2e3">
+          <circle cx="114" cy="596" r="2" />
+          <circle cx="228" cy="555" r="2" />
+          <circle cx="223" cy="596" r="2" />
+          <circle cx="204" cy="642" r="2" />
+          <circle cx="195" cy="684" r="2" />
+          <circle cx="122" cy="672" r="2" />
+        </g>
+
+        <polygon points="136,212 171,212 179,544 136,544"
+                 fill="#523027" stroke="#1d2620" stroke-width="5" stroke-linejoin="round" />
+        <rect x="135" y="210" width="37" height="7" rx="2" fill="#f7f2e3" stroke="#1d2620" stroke-width="2.8" />
+        <g stroke="#d5dce0" stroke-width="1.8" opacity="0.88">
+          <line x1="136" y1="232" x2="171" y2="232" />
+          <line x1="136" y1="252" x2="171.5" y2="252" />
+          <line x1="136" y1="271" x2="172" y2="271" />
+          <line x1="136" y1="290" x2="172.5" y2="290" />
+          <line x1="136" y1="308" x2="173" y2="308" />
+          <line x1="136" y1="325" x2="173.5" y2="325" />
+          <line x1="136" y1="342" x2="174" y2="342" />
+          <line x1="136" y1="358" x2="174.5" y2="358" />
+          <line x1="136" y1="373" x2="175" y2="373" />
+          <line x1="136" y1="388" x2="175.5" y2="388" />
+          <line x1="136" y1="402" x2="176" y2="402" />
+          <line x1="136" y1="416" x2="176.5" y2="416" />
+          <line x1="136" y1="429" x2="177" y2="429" />
+          <line x1="136" y1="442" x2="177" y2="442" />
+          <line x1="136" y1="454" x2="177.5" y2="454" />
+          <line x1="136" y1="466" x2="178" y2="466" />
+          <line x1="136" y1="477" x2="178" y2="477" />
+          <line x1="136" y1="488" x2="178" y2="488" />
+          <line x1="136" y1="498" x2="178.5" y2="498" />
+          <line x1="136" y1="508" x2="178.5" y2="508" />
+          <line x1="136" y1="518" x2="179" y2="518" />
+          <line x1="136" y1="528" x2="179" y2="528" />
+        </g>
+        <g fill="#f2ecdf" opacity="0.92">
+          <circle cx="153.5" cy="261.5" r="2.6" />
+          <circle cx="154" cy="299" r="2.6" />
+          <circle cx="154.5" cy="333.5" r="2.6" />
+          <circle cx="155" cy="365.5" r="2.6" />
+          <circle cx="149" cy="409" r="2.4" />
+          <circle cx="162" cy="409" r="2.4" />
+          <circle cx="156.5" cy="448" r="2.6" />
+          <circle cx="157" cy="471.5" r="2.6" />
+          <circle cx="157" cy="493" r="2.6" />
+          <circle cx="157.5" cy="513" r="2.6" />
+        </g>
+
+        <rect x="131" y="592" width="54" height="19" rx="8" fill="#f7f2e3" stroke="#1d2620" stroke-width="3.4" />
+        <rect x="131" y="655" width="54" height="19" rx="8" transform="rotate(-4 158 664.5)" fill="#f7f2e3" stroke="#1d2620" stroke-width="3.4" />
+
+        <rect x="129" y="694" width="60" height="15" rx="3" fill="#cdd4d0" stroke="#1d2620" stroke-width="3.4" />
+        <rect x="123" y="707" width="72" height="44" rx="11" fill="#dce3df" stroke="#1d2620" stroke-width="3.8" />
+        <rect x="132" y="715" width="54" height="24" rx="5" fill="#c5cdd0" stroke="#1d2620" stroke-width="2" opacity="0.7" />
+        <g fill="#f7f2e3" stroke="#1d2620" stroke-width="2">
+          <rect x="134" y="697" width="7" height="10" rx="1.5" />
+          <rect x="142" y="697" width="7" height="10" rx="1.5" />
+          <rect x="150" y="697" width="7" height="10" rx="1.5" />
+          <rect x="158" y="697" width="7" height="10" rx="1.5" />
+          <rect x="166" y="697" width="7" height="10" rx="1.5" />
+          <rect x="174" y="697" width="7" height="10" rx="1.5" />
+        </g>
+
+        <path d="M 196 718 L 219 697 C 226 691, 236 697, 239 708 L 251 744 C 254 755, 246 765, 235 760 L 199 738 C 193 734, 192 724, 196 718 Z"
+              fill="#dce3df" stroke="#1d2620" stroke-width="3.8" stroke-linejoin="round" />
+        <circle cx="206" cy="723" r="2.2" fill="#1d2620" />
+        <circle cx="220" cy="728" r="8" fill="#1d2620" />
+        <circle cx="220" cy="728" r="2.5" fill="#e5ece8" />
+        <circle cx="238" cy="747" r="6.2" fill="#f7f2e3" stroke="#1d2620" stroke-width="2.6" />
+        <circle cx="238" cy="747" r="2.5" fill="#1d2620" />
+
+        <g stroke="#e8ecea" stroke-width="1.2" opacity="0.85">
+          <line x1="163" y1="91" x2="169" y2="213" />
+          <line x1="158" y1="110" x2="163" y2="213" />
+          <line x1="153" y1="129" x2="157" y2="213" />
+          <line x1="148" y1="148" x2="151" y2="213" />
+          <line x1="143" y1="167" x2="145" y2="213" />
+          <line x1="138" y1="186" x2="140" y2="213" />
+          <line x1="140" y1="213" x2="137.5" y2="736" />
+          <line x1="145" y1="213" x2="145.5" y2="736" />
+          <line x1="151" y1="213" x2="153.5" y2="736" />
+          <line x1="157" y1="213" x2="161.5" y2="736" />
+          <line x1="163" y1="213" x2="169.5" y2="736" />
+          <line x1="169" y1="213" x2="177.5" y2="736" />
+        </g>
+
+  </g>
+  <g fill="none" stroke-linecap="round">
+    <path d="M 126.8 361.6 L 132 363" stroke="#000" stroke-width="2" opacity="0.14"/>
+    <path d="M 126.8 363.4 L 132 364.8" stroke="#fff" stroke-width="1.2" opacity="0.3"/>
+    <path d="M 272.2 710.4 L 267 709" stroke="#000" stroke-width="2" opacity="0.14"/>
+    <path d="M 272.2 712.2 L 267 710.8" stroke="#fff" stroke-width="1.2" opacity="0.3"/>
+    <path d="M 203.3 91.7 L 199 95" stroke="#000" stroke-width="2" opacity="0.14"/>
+    <path d="M 203.3 93.5 L 199 96.8" stroke="#fff" stroke-width="1.2" opacity="0.3"/>
+  </g>
+</svg>

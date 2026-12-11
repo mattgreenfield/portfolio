@@ -21,3 +21,12 @@
   font-weight: 700;
   src: url("../fonts/ridleygrotesk-bold.woff2") format("woff2");
 }
+
+/* Archivo variable (SIL Open Font Licence), subset to Latin with width 62–100 and weight 500–900. */
+@font-face {
+  font-family: "Archivo";
+  src: url("../fonts/archivo-variable.woff2") format("woff2");
+  font-weight: 500 900;
+  font-stretch: 62% 100%;
+  font-display: swap;
+}

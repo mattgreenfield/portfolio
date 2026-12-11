@@ -4,6 +4,7 @@ name: Humara
 slug: humara
 job: Frontend Team Leader
 summary: Led frontend across product and platform at Humara, building a greenfield AI chatbot on a major US telecom platform, shipping a JavaScript SDK and a multi-tenant config/CMS system used by 5 customers, and introducing experimentation workflows that helped deliver a 30% increase in sales while keeping the initial bundle at 34kb, test coverage at 95.5%, and release cadence high across a fast-moving small team.
+tagline: Led frontend across product and platform, moving from senior developer into managing the team. Built an AI chatbot for a major US telecom platform, a JavaScript SDK, and a multi-tenant CMS that cut customer onboarding from 4 months to 3 weeks. Split testing helped drive a 30% increase in sales.
 images: []
 date: 2023-02-01
 endDate: null

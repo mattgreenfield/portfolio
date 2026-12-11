@@ -1,52 +1,29 @@
 @reference "tailwindcss";
 
-.card {
-  @apply px-3 py-6 sm:p-6  bg-white text-gray-800 overflow-hidden;
-  @apply border-gray-800 rounded-xl border-10;
-
-  @apply print:border-none print:p-0 print:rounded-none;
-}
-
-a.card {
-  transition:
-    box-shadow 200ms ease,
-    transform 200ms ease;
-
-  &:hover {
-    transform: translate(4px, -4px);
-    box-shadow: -8px 8px 0 var(--color-secondary);
-  }
-}
-
-.card.follow-cursor {
-  transform: rotate(calc(var(--pos-y) * 0.1deg));
-  box-shadow: calc(var(--pos-x) * -1px) calc(var(--pos-y) * -1px) 0 var(--color-secondary);
-}
-
-.paper-card {
-  margin-inline: auto;
-  max-width: 78rem;
-  border: 1px solid rgb(17 24 39 / 0.15);
-  border-radius: 1.2rem;
-  padding: clamp(1rem, 2vw, 2.1rem);
-  color: #1c2430;
-  background: #fff;
-  box-shadow:
-    0 32px 62px rgb(15 23 42 / 0.16),
-    0 5px 16px rgb(15 23 42 / 0.08);
-}
-
-.paper-card--flush {
-  padding: 0;
-  overflow: hidden;
-}
-
-@media print {
+/* In the components layer so Tailwind utilities (e.g. bg-moss) can override it. */
+@layer components {
   .paper-card {
-    border: 0;
-    border-radius: 0;
+    margin-inline: auto;
+    max-width: 78rem;
+    border: 1px solid var(--rule);
+    border-radius: 1.75rem;
+    padding: clamp(1.5rem, 3.5vw, 3.25rem);
+    color: var(--ink);
+    background: var(--card);
+  }
+
+  .paper-card--flush {
     padding: 0;
-    box-shadow: none;
-    background: white;
+    overflow: hidden;
+  }
+
+  @media print {
+    .paper-card {
+      border: 0;
+      border-radius: 0;
+      padding: 0;
+      box-shadow: none;
+      background: white;
+    }
   }
 }

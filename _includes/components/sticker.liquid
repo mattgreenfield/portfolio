@@ -1,0 +1,14 @@
+{%- comment -%}
+  Tilted pill "sticker". Use at most one per section.
+  Params: label, href (optional, renders <a>), rotate (degrees, default -4), tone: "accent" (default) or "paper", class
+{%- endcomment -%}
+{%- assign sticker_rotate = rotate | default: -4 -%}
+{%- if tone == 'paper' -%}
+  {%- assign sticker_tone = 'bg-paper text-ink shadow-[inset_0_0_0_2px_currentColor]' -%}
+{%- else -%}
+  {%- assign sticker_tone = 'bg-accent text-on-accent' -%}
+{%- endif -%}
+{%- assign sticker_tag = 'span' -%}
+{%- if href -%}{%- assign sticker_tag = 'a' -%}{%- endif -%}
+{%- capture sticker_markup -%}<{{ sticker_tag }}{% if href %} href="{{ href }}"{% endif %} class="sticker motion-slap inline-block rotate-(--r) rounded-full px-[0.9em] py-[0.3em] font-sans text-base leading-tight font-semibold tracking-normal whitespace-nowrap normal-case no-underline {{ sticker_tone }}{% if class %} {{ class }}{% endif %}" style="--r: {{ sticker_rotate }}deg">{{ label }}</{{ sticker_tag }}>{%- endcapture -%}
+{{- sticker_markup | strip_newlines -}}

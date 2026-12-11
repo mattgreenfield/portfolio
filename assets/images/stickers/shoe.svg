@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 235" width="380" height="235">
+  <title>Running shoe sticker</title>
+  <g>
+    <g transform="translate(12 6)">
+    <!-- outsole -->
+    <path d="M26 168 C26 184 40 194 58 194 L308 194 C330 194 346 184 346 168 Z" fill="#2a332d" stroke="#1d2620" stroke-width="6" stroke-linejoin="round"/>
+    <!-- upper -->
+    <path d="M42 140 C36 110 40 80 58 62 C70 52 88 58 100 70 C110 78 122 76 132 64 L150 42 C158 34 170 36 172 46 L180 70 C220 88 270 105 305 118 C325 126 335 138 332 150 L45 150 Z" fill="#2f6fb0" stroke="#1d2620" stroke-width="6" stroke-linejoin="round"/>
+    <path d="M60 150 C120 128 220 126 330 146 L332 150 Z M240 104 C270 112 296 120 310 126 C324 132 332 140 332 150 C300 138 270 132 246 130 C252 120 250 110 240 104 Z" fill="#23548a"/>
+    <path d="M52 112 C52 94 58 80 66 72" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round" opacity="0.8"/>
+    <!-- stripe and heel tab -->
+    <path d="M66 136 C110 114 168 104 230 116 L224 130 C166 120 118 128 76 148 Z" fill="#f0641e" stroke="#1d2620" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M40 92 C38 78 44 66 52 60 L62 72 C56 78 52 88 52 98 Z" fill="#f0641e" stroke="#1d2620" stroke-width="4" stroke-linejoin="round"/>
+    <!-- collar lining -->
+    <path d="M60 64 C72 56 88 60 99 71 C110 80 124 78 134 66" fill="none" stroke="#e9f0e7" stroke-width="5" stroke-linecap="round"/>
+    <path d="M42 140 C36 110 40 80 58 62 C70 52 88 58 100 70 C110 78 122 76 132 64 L150 42 C158 34 170 36 172 46 L180 70 C220 88 270 105 305 118 C325 126 335 138 332 150 L45 150 Z" fill="none" stroke="#1d2620" stroke-width="6" stroke-linejoin="round"/>
+    <!-- laces -->
+    <g stroke="#1d2620" stroke-width="8" stroke-linecap="round">
+      <line x1="168" y1="70" x2="186" y2="58"/><line x1="186" y1="80" x2="204" y2="68"/>
+      <line x1="204" y1="89" x2="222" y2="78"/><line x1="222" y1="97" x2="240" y2="87"/>
+    </g>
+    <g stroke="#f7f2e3" stroke-width="3.6" stroke-linecap="round">
+      <line x1="168" y1="70" x2="186" y2="58"/><line x1="186" y1="80" x2="204" y2="68"/>
+      <line x1="204" y1="89" x2="222" y2="78"/><line x1="222" y1="97" x2="240" y2="87"/>
+    </g>
+    <!-- midsole -->
+    <path d="M28 156 C28 148 36 144 46 144 L300 146 C322 147 342 154 342 166 C342 176 330 182 310 182 L56 182 C40 182 28 176 28 166 Z" fill="#f7f2e3" stroke="#1d2620" stroke-width="6" stroke-linejoin="round"/>
+    <path d="M44 166 C90 160 120 172 170 165 C220 158 260 170 326 163" fill="none" stroke="#c5d2c5" stroke-width="4" stroke-linecap="round"/>
+    <path d="M300 146 C322 147 342 154 342 166 C342 176 330 182 310 182 L292 182 C312 178 326 172 326 162 C326 154 316 149 300 146 Z" fill="#e3dccb"/>
+    <g stroke="#59665e" stroke-width="3" stroke-linecap="round">
+      <line x1="80" y1="186" x2="80" y2="191"/><line x1="120" y1="186" x2="120" y2="191"/><line x1="160" y1="186" x2="160" y2="191"/>
+      <line x1="200" y1="186" x2="200" y2="191"/><line x1="240" y1="186" x2="240" y2="191"/><line x1="280" y1="186" x2="280" y2="191"/>
+    </g>
+    </g>
+  </g>
+  <g fill="none" stroke-linecap="round">
+    <path d="M 27.0 166.5 L 33 167" stroke="#000" stroke-width="2" opacity="0.14"/>
+    <path d="M 27.0 168.3 L 33 168.8" stroke="#fff" stroke-width="1.2" opacity="0.3"/>
+    <path d="M 176.5 30.0 L 177 35" stroke="#000" stroke-width="2" opacity="0.14"/>
+    <path d="M 176.5 31.8 L 177 36.8" stroke="#fff" stroke-width="1.2" opacity="0.3"/>
+    <path d="M 363.1 169.0 L 357 170" stroke="#000" stroke-width="2" opacity="0.14"/>
+    <path d="M 363.1 170.8 L 357 171.8" stroke="#fff" stroke-width="1.2" opacity="0.3"/>
+  </g>
+</svg>

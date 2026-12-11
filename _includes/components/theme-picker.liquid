@@ -1,0 +1,30 @@
+{%- comment -%}
+  Theme picker: a native popover with a radio per theme. Each preview tile sets its
+  own theme class, so it shows that theme's tokens whatever the page theme is.
+  The radios are the single list of themes: alpine.ts reads their values.
+{%- endcomment -%}
+{%- assign theme_picker_themes = "default:Default,blue:Blue,red:Red,yellow:Yellow,pink:Pink,dark:Dark,franz:Franz,slop:Slop" | split: "," -%}
+<div class="ml-auto print:hidden">
+  <button type="button" popovertarget="theme-menu" class="flex h-11 cursor-pointer items-center gap-2 rounded-full px-3 text-sm font-semibold transition hover:bg-ink hover:text-paper">
+    <span class="sr-only sm:not-sr-only">Change theme</span>
+    <svg aria-hidden="true" viewBox="0 0 24 24" class="size-7" fill="currentColor"><path d="M17.66 7.93L12 2.27 6.34 7.93c-3.12 3.12-3.12 8.19 0 11.31C7.9 20.8 9.95 21.58 12 21.58c2.05 0 4.1-.78 5.66-2.34 3.12-3.12 3.12-8.19 0-11.31zM12 19.59c-1.6 0-3.11-.62-4.24-1.76C6.62 16.69 6 15.19 6 13.59s.62-3.11 1.76-4.24L12 5.1v14.49z"/></svg>
+  </button>
+  <div id="theme-menu" popover class="inset-auto top-[4.5rem] right-3 sm:top-20 sm:right-4 md:right-6 m-0 w-[min(24rem,calc(100vw-1.25rem))] -translate-y-2 rounded-card border border-rule bg-card p-5 text-ink opacity-0 transition-[opacity,translate,display,overlay] transition-discrete duration-200 ease-out open:translate-y-0 open:opacity-100 starting:open:-translate-y-2 starting:open:opacity-0 motion-reduce:transition-none">
+    <fieldset>
+      <legend class="heading-6 mb-4">Choose a theme</legend>
+      <div class="grid grid-cols-2 gap-3 sm:grid-cols-3">
+        {%- for theme_picker_entry in theme_picker_themes -%}
+          {%- assign theme_picker_parts = theme_picker_entry | split: ":" -%}
+          <label class="cursor-pointer rounded-2xl border-2 border-transparent p-1.5 transition hover:border-rule has-checked:border-ink has-focus-visible:outline-3 has-focus-visible:outline-offset-2 has-focus-visible:outline-accent">
+            <input type="radio" name="theme" value="{{ theme_picker_parts[0] }}" x-model="theme" class="sr-only">
+            <span class="theme theme--{{ theme_picker_parts[0] }} flex h-16 overflow-hidden rounded-xl border border-rule" aria-hidden="true">
+              <span class="flex flex-1 items-end bg-paper p-2 font-display text-2xl leading-none font-black text-ink uppercase font-stretch-[62.5%]">Aa</span>
+              <span class="flex w-2/5 items-end justify-end bg-moss p-2"><span class="size-3.5 rounded-full bg-accent"></span></span>
+            </span>
+            <span class="mt-1.5 block px-0.5 text-sm font-semibold">{{ theme_picker_parts[1] }}</span>
+          </label>
+        {%- endfor -%}
+      </div>
+    </fieldset>
+  </div>
+</div>

@@ -1,0 +1,75 @@
+/*
+  Hover curl for components/hobby-sticker.liquid.
+
+  The corner folds back along a 45° line, x + y = --p, measured from the top left.
+  - The front (the SVG) is clipped to x + y >= --p, so the lifted corner is gone.
+  - The back is a second copy of the image, filtered to a flat silhouette in --sticker-back,
+    clipped to x + y <= --p and reflected across the fold line, so the lifted corner shows
+    its back lying over the sticker.
+
+  --lift (0 to 1) is the only thing that animates. It's registered so it can transition,
+  and inherited so both layers recompute --p from it. Sizes come from container units:
+  the sticker is the container, and --w/--h (its viewBox) give the height from the width.
+*/
+
+@property --lift {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+
+.hobby-sticker {
+  position: relative;
+  transition: --lift 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (hover: hover) {
+  .hobby-sticker:hover {
+    --lift: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hobby-sticker {
+    transition: none;
+  }
+}
+
+.hobby-sticker__front,
+.hobby-sticker__back {
+  --sticker-w: 100cqw;
+  --sticker-h: calc(100cqw * var(--h) / var(--w));
+  --p: calc(var(--lift) * var(--curl) * 100cqw);
+}
+
+.hobby-sticker__front {
+  /* The paper border (hobby-sticker-filters.liquid), then a flat, hard-edged lip for the
+     thickness of the paper. No blur. */
+  filter: url(#sticker-paper)
+    drop-shadow(0.15rem 0.2rem 0 color-mix(in oklab, var(--paper), black 18%));
+  clip-path: polygon(
+    min(var(--p), var(--sticker-w)) 0,
+    var(--sticker-w) clamp(0px, var(--p) - var(--sticker-w), var(--sticker-h)),
+    var(--sticker-w) var(--sticker-h),
+    clamp(0px, var(--p) - var(--sticker-h), var(--sticker-w)) var(--sticker-h),
+    0 min(var(--p), var(--sticker-h))
+  );
+}
+
+.hobby-sticker__back {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  filter: url(#sticker-back);
+  transform-origin: 0 0;
+  transform: translate(var(--p), var(--p)) rotate(90deg) scaleX(-1);
+  clip-path: polygon(
+    0 0,
+    min(var(--p), var(--sticker-w)) 0,
+    min(var(--p), var(--sticker-w)) clamp(0px, var(--p) - var(--sticker-w), var(--sticker-h)),
+    clamp(0px, var(--p) - var(--sticker-h), var(--sticker-w)) min(var(--p), var(--sticker-h)),
+    0 min(var(--p), var(--sticker-h))
+  );
+}

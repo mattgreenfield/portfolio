@@ -1,0 +1,14 @@
+{%- comment -%}
+  Die-cut paper sticker of a hobby illustration, from assets/images/stickers/{name}.svg.
+  The corner curls back on hover (hobby-sticker.css) and it sticks on as it scrolls into view (motion.css).
+  Params: name (file name without .svg), width + height (the SVG's viewBox size), rotate (degrees, default 0),
+  curl (how far the corner lifts on hover, as a fraction of the width, default 0.45), class (placement)
+  The SVGs share one scale, so rendered width comes from the viewBox width: 0.42px a unit, 0.52px from lg.
+  The paper border is a CSS-applied SVG filter (hobby-sticker-filters.liquid), coloured by --sticker-edge.
+  Decorative: the hobbies are written out in the Away From Work section.
+{%- endcomment -%}
+{%- assign hobby_rotate = rotate | default: 0 -%}
+{%- assign hobby_curl = curl | default: 0.45 -%}
+{%- capture hobby_src -%}/assets/images/stickers/{{ name }}.svg{%- endcapture -%}
+{%- capture hobby_markup -%}<div class="motion-stick rotate-(--r){% if class %} {{ class }}{% endif %}" style="--r: {{ hobby_rotate }}deg"><div class="hobby-sticker @container w-[calc(var(--w)*0.42px)] lg:w-[calc(var(--w)*0.52px)]" style="--w: {{ width }}; --h: {{ height }}; --curl: {{ hobby_curl }}"><img class="hobby-sticker__front block h-auto w-full" src="{{ hobby_src }}" width="{{ width }}" height="{{ height }}" alt="" decoding="async"><img class="hobby-sticker__back" src="{{ hobby_src }}" width="{{ width }}" height="{{ height }}" alt="" decoding="async"></div></div>{%- endcapture -%}
+{{- hobby_markup | strip_newlines -}}

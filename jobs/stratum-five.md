@@ -1,9 +1,11 @@
 ---
 tags: [Vue, TypeScript, ChartJs, PWA, VueX, Cypress, CSS, Sass, Canvas, Storybook]
 name: StratumFive
+compact: true
 slug: s5
-job: Frontend developer
+job: Frontend Developer
 summary: Built Vue and TypeScript tooling for a maritime SaaS platform, including an offline-first PWA, large-data dashboards, and reliability-focused frontend workflows for low-connectivity environments.
+tagline: Built an offline-first Vue PWA and data-heavy dashboards for a maritime SaaS platform.
 images: ["s5/1.png", "s5/2.png"]
 date: 2018-11-01
 endDate: 2020-11-01

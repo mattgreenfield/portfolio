@@ -1,14 +1,31 @@
 :root {
   /* Tailwind v4 spacing token fallback; keeps DevTools quiet when utilities reference --spacing. */
   --spacing: 0.25rem;
+
   --font-body: "Ridley", "Roboto", "Helvetica Neue", Arial, sans-serif;
-  --font-heading: "Ridley", "Roboto", "Helvetica Neue", Arial, sans-serif;
-  --color-page-bg: #f9f8e6;
-  --color-text: #191919;
-  --color-text-light: #5a5a5a;
-  --color-primary: steelblue;
-  --color-secondary: #e7790e;
-  --gradient-start: var(--color-primary);
-  --gradient-end: var(--color-primary);
-  --gradient-angle: 60deg;
+  --font-heading: "Archivo", "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
+}
+
+/* .theme--default lets the theme picker preview the defaults inside another theme. */
+:root,
+.theme--default {
+  /*
+    Colour tokens. Themes in themes.css override these, so components should only
+    ever use these tokens (or the Tailwind colours mapped to them in index.css).
+  */
+  --paper: #f2ecdf;
+  --card: #fffcf5;
+  --ink: #1d2620;
+  --moss: #3d5040;
+  --on-moss: #f2ecdf;
+  --accent: #f0641e;
+  --on-accent: #1d2620;
+  --faint: color-mix(in oklab, var(--ink) 26%, var(--paper));
+  --muted: color-mix(in oklab, var(--ink) 70%, var(--paper));
+  --rule: color-mix(in oklab, var(--ink) 18%, transparent);
+  /* Hobby sticker paper: the die-cut border, and the back of a curled corner. */
+  --sticker-edge: var(--card);
+  --sticker-back: color-mix(in oklab, var(--sticker-edge), black 9%);
+
+  --gutter: max(5vw, 1rem);
 }

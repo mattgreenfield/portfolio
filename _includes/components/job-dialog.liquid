@@ -1,0 +1,56 @@
+{%- comment -%}
+  Job details modal. Open it with a button that has commandfor="{{ dialog_id }}" command="show-modal".
+  Params: job (a collections.job item), dialog_id
+
+  The dialog itself scrolls, with a sticky header so the title and close button stay put.
+  It fades and slides in with @starting-style; closedby="any" closes it with Esc or a click outside.
+{%- endcomment -%}
+<dialog
+  id="{{ dialog_id }}"
+  closedby="any"
+  aria-labelledby="{{ dialog_id }}-title"
+  class="m-auto max-h-[min(calc(100svh-2rem),48rem)] w-[min(46rem,calc(100vw-2rem))] translate-y-4 flex-col overflow-hidden rounded-card border border-rule bg-card p-0 text-ink opacity-0 transition-[opacity,translate,display,overlay] transition-discrete duration-300 ease-out backdrop:bg-ink/50 backdrop:backdrop-blur-sm open:flex open:translate-y-0 open:opacity-100 starting:open:translate-y-4 starting:open:opacity-0 motion-reduce:transition-none"
+>
+  <header class="flex shrink-0 items-start justify-between gap-4 border-b border-rule bg-card px-5 py-4 sm:px-8 sm:py-6">
+    <div>
+      <h2 id="{{ dialog_id }}-title" class="heading-2 mb-1">{{ job.data.name }}</h2>
+      <p class="subheading">
+        {{ job.data.job }}, {{ job.date | date }} to
+        {% if job.data.endDate %}{{ job.data.endDate | date }}{% else %}present{% endif %}
+      </p>
+    </div>
+    <button
+      type="button"
+      commandfor="{{ dialog_id }}"
+      command="close"
+      class="-mr-2 grid size-11 shrink-0 cursor-pointer place-items-center rounded-full transition hover:bg-accent hover:text-on-accent"
+    >
+      <span class="sr-only">Close</span>
+      <svg aria-hidden="true" viewBox="0 0 24 24" class="size-6" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </header>
+
+  <div class="min-h-0 space-y-8 overflow-y-auto overscroll-contain px-5 py-6 sm:px-8 sm:py-8">
+    <div class="rich-text">{{ job.templateContent }}</div>
+
+    {%- if job.data.tags and job.data.tags.size > 0 -%}
+      <ul class="flex flex-wrap gap-2">
+        {%- for job_dialog_tag in job.data.tags -%}
+          {%- unless job_dialog_tag == 'job' -%}
+            <li class="rounded-full border border-rule px-3 py-1 text-sm font-semibold">{{ job_dialog_tag }}</li>
+          {%- endunless -%}
+        {%- endfor -%}
+      </ul>
+    {%- endif -%}
+
+    {%- if job.data.images and job.data.images.size > 0 -%}
+      <div class="grid gap-4 sm:grid-cols-2">
+        {%- for path in job.data.images -%}
+          {%- assign job_dialog_image = 'assets/images/' | append: path -%}
+          {%- capture job_dialog_alt -%}A screenshot of work completed at {{ job.data.name }}{%- endcapture -%}
+          <figure class="photo-frame m-0">{% image job_dialog_image, job_dialog_alt, '(min-width: 640px) 22rem, 100vw' %}</figure>
+        {%- endfor -%}
+      </div>
+    {%- endif -%}
+  </div>
+</dialog>

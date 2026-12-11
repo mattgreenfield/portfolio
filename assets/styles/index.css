@@ -4,20 +4,39 @@
 @import "./variables.css";
 @import "./reset.css";
 @import "./container.css";
-@import "./header.css";
 @import "./card.css";
-@import "./tag.css";
+@import "./hobby-sticker.css";
 @import "./themes.css";
-@import "./theme-picker.css";
+@import "./theme-slop.css";
+@import "./motion.css";
+
+/*
+  Map the theme-aware tokens from variables.css onto Tailwind, so markup can use
+  bg-paper, text-ink, bg-moss, text-on-moss, bg-accent, border-rule, font-display etc.
+  `inline` keeps the var() references, so theme classes still swap them at runtime.
+*/
+@theme inline {
+  --color-paper: var(--paper);
+  --color-card: var(--card);
+  --color-ink: var(--ink);
+  --color-moss: var(--moss);
+  --color-on-moss: var(--on-moss);
+  --color-accent: var(--accent);
+  --color-on-accent: var(--on-accent);
+  --color-faint: var(--faint);
+  --color-muted: var(--muted);
+  --color-rule: var(--rule);
+  --font-sans: var(--font-body);
+  --font-display: var(--font-heading);
+  --radius-card: 1.75rem;
+}
 
 [x-cloak] {
   display: none;
 }
 
 .page {
-  color: var(--color-text);
-
-  @apply flex flex-col relative p-3 sm:p-4 md:p-6 leading-relaxed;
+  @apply flex flex-col relative p-3 sm:p-4 md:p-6;
 
   transition-property: color background-color;
   transition-duration: 0.1s;
@@ -30,140 +49,20 @@
   }
 }
 
-
-@layer components {
-  .badge {
-    @apply inline-block rounded-full border px-3 py-1.5 text-xs uppercase tracking-[0.2em];
-    @apply print:px-2 print:py-1 print:tracking-[0.15em];
-    background-color: color-mix(in srgb, var(--color-secondary) 14%, var(--color-page-bg));
-    border-color: color-mix(in srgb, var(--color-secondary) 50%, var(--color-page-bg));
-    color: color-mix(in srgb, var(--color-text) 75%, var(--color-secondary));
-  }
-  
-  .button {
-    border: 1px solid;
-    border-radius: 8px;
-    padding: 6px 16px;
-    display: inline-block;
-    position: relative;
-    overflow: hidden;
-    cursor: pointer;
-  
-    > span {
-      position: relative;
-      z-index: 1;
-    }
-  
-    &:after {
-      content: "";
-      background: var(--color-secondary);
-      aspect-ratio: 1;
-      opacity: 0.8;
-      @apply inset-0 absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full transition-all w-0;
-    }
-    &:hover:after {
-      width: 110%;
-    }
-  }
-}
-
-
-.large-nav__item {
-  @apply relative flex min-h-[16rem] items-end overflow-hidden rounded-[2rem] no-underline sm:min-h-[20rem] lg:min-h-[28rem];
-  transform-origin: 50% 100%;
-  transition:
-    transform 0.28s ease,
-    box-shadow 0.28s ease;
-
-      picture,
-        img {
-          @apply h-full w-full object-cover;
-        }
-}
-
-.large-nav__item:hover {
-  transform: scale(1.03);
-  box-shadow: 0 18px 38px rgba(0, 0, 0, 0.16);
-  animation: large-nav-wobble 1.2s ease 60ms 1;
-}
-
-.large-nav__item:focus-visible {
-  transform: scale(1.03);
-  box-shadow: 0 0 0 3px color-mix(in srgb, currentColor 40%, transparent);
-}
-
-@keyframes large-nav-wobble {
-  0% {
-    transform: scale(1.03) rotate(0deg);
-  }
-  30% {
-    transform: scale(1.03) rotate(0.7deg);
-  }
-  55% {
-    transform: scale(1.03) rotate(-0.65deg);
-  }
-  75% {
-    transform: scale(1.03) rotate(0.35deg);
-  }
-  100% {
-    transform: scale(1.03) rotate(0deg);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .large-nav__item {
-    transition: none;
-  }
-
-  .large-nav__item:hover,
-  .large-nav__item:focus-visible {
-    animation: none;
-    transform: none;
-  }
-}
-
-.large-nav__item.bg-red {
-  background: #3d5040;
-  color: #f3efe6;
-}
-
-.large-nav__item.bg-green {
-  background: #a7b4be;
-  color: #4d4c49;
-}
-
-.large-nav__item.bg-blue {
-  background: #ddd5c8;
-  color: #4d4c49;
-}
-
-.info-box {
-  background: rgb(239 246 255);
-  margin: 0 0 2em;
-  font-size: 16px;
-  color: rgb(29 78 216);
-  padding: 1rem;
-  border-radius: 0.4rem;
-  position: relative;
-  @apply print:hidden sm:pl-20 pt-16 sm:pt-4;
-
-  > * {
-    margin-bottom: 0;
-  }
-
-  &::before {
-    content: "👋";
-    position: absolute;
-    font-size: 2rem;
-    @apply top-2.5 sm:top-auto sm:left-6;
+/* Makes a responsive <picture>/<img> from the image shortcode fill its box. */
+.media-cover {
+  picture,
+  img {
+    @apply block h-full w-full object-cover;
   }
 }
 
 .link {
-  text-decoration-color: var(--color-secondary);
-  box-shadow:
-    inset 0px -0.15em 0px var(--color-page-bg),
-    inset 0 -0.35em 0 var(--color-secondary);
+  text-decoration-line: underline;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 0.15em;
+  text-underline-offset: 0.25em;
+  transition: color 0.2s;
 
   &,
   &:visited {
@@ -171,95 +70,17 @@
   }
 
   &:hover {
-    color: var(--color-text-light);
-  }
-
-  &:focus {
-    border-radius: 6px;
-    /* @extend %focus; */
+    color: var(--accent);
   }
 }
 
-.link-with-arrow {
-  &:after {
-    content: "";
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 448 512'%3E%3C!--! Font Awesome Pro 6.2.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license (Commercial License) Copyright 2022 Fonticons, Inc. --%3E%3Cpath d='M438.6 278.6c12.5-12.5 12.5-32.8 0-45.3l-160-160c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L338.8 224 32 224c-17.7 0-32 14.3-32 32s14.3 32 32 32l306.7 0L233.4 393.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0l160-160z'/%3E%3C/svg%3E");
-    width: 1em;
-    height: 1em;
-    margin-left: 6px;
-    @apply bg-no-repeat relative top-[3px] inline-block transition-transform;
-  }
-
-  .group:hover &:after,
-  &:hover:after {
-    @apply translate-x-1;
-  }
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
 }
 
-.cv-modal::backdrop {
-  background: rgb(18 18 18 / 0.45);
-}
-
-.cv-shell {
-  background: #f8f8f9;
-  overflow: hidden;
-}
-
-@layer components {
-  .cv-shell__toolbar {
-    @apply flex flex-col gap-4 border-b border-black/10 p-4 sm:flex-row sm:items-center sm:justify-between sm:p-6;
-    background: #f3f3f4;
-  }
-}
-
-
-
-.cv-shell__icon {
-  @apply inline-flex h-11 w-11 items-center justify-center rounded-xl border border-black/10 bg-white text-xl;
-}
-
-
-.cv-shell__content {
-  @apply space-y-10 p-6 md:p-8;
-  @apply print:p-0;
-}
-
-
-
-.cv-work-item__meta {
-  @apply text-sm uppercase tracking-[0.08em] text-gray-500;
-}
-
-
-
-.cv-story-logo-media {
-  img {
-    @apply h-auto max-h-8 w-auto rounded-lg md:max-h-10;
-    @apply print:max-h-6 ;
-  }
-}
-
-
-.cv-quote__mark {
-  @apply mb-4 inline-flex h-12 w-12 items-center justify-center rounded-full bg-gray-200 text-2xl text-gray-500;
-}
-
-.cv-contact-list {
-  @apply space-y-3;
-
-  li {
-    @apply flex flex-col gap-1 text-base;
-  }
-
-  a {
-    @apply underline decoration-black/20 underline-offset-4;
-  }
-}
-
-
-
-.cv-modal__gallery-item {
-  @apply overflow-hidden rounded-xl border border-black/10 bg-black/5;
+.photo-frame {
+  @apply overflow-hidden rounded-xl border border-rule bg-rule;
 
   picture,
   img {
@@ -267,25 +88,8 @@
   }
 }
 
-.blog-story-link {
-  > h2 {
-    @apply mb-3;
-  }
-
-  &:hover > h2 {
-    text-decoration: underline;
-    text-decoration-thickness: 2px;
-    text-underline-offset: 0.16em;
-  }
-}
-
-.blog-post-header {
-  > h1 {
-    @apply mb-3 leading-tight;
-  }
-}
-
-.blog-post__content {
+/* Long-form content rendered from Markdown in the job dialogs. */
+.rich-text {
   @apply text-lg leading-relaxed;
 
   > * + * {
@@ -305,7 +109,21 @@
     @apply list-decimal;
   }
 
-  a {
-    @apply underline underline-offset-4;
+  li + li {
+    @apply mt-2;
   }
+
+  li::marker {
+    color: var(--accent);
+  }
+
+  a {
+    @apply underline decoration-accent underline-offset-4;
+  }
+}
+
+/* Printed pages (mainly the CV at /cv/): A4 with even margins. */
+@page {
+  size: A4;
+  margin: 14mm 16mm;
 }

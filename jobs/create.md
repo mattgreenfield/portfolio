@@ -1,9 +1,11 @@
 ---
 tags: [PHP, Sass, CSS, HTML, Legacy IE]
 name: Create
+compact: true
 slug: create
-job: Junior frontend developer
+job: Junior Frontend Developer
 summary: Modernised Create's legacy frontend, shipping responsive templates and a drag-and-drop site builder while helping move the product beyond IE6-era techniques.
+tagline: Modernised a legacy frontend and built a drag-and-drop site builder.
 images:
   ["create/1.jpg", "create/2.png", "create/3.png", "create/4.png", "create/5.png", "create/6.png"]
 date: 2014-03-01

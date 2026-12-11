@@ -1,98 +1,76 @@
-/* Themes */
+/*
+  Themes. Each theme is a flat palette: it only swaps the colour tokens from
+  variables.css, so type, layout and motion stay the same in every theme.
+  Class names match the list in _includes/components/theme-picker.liquid.
+*/
 .theme {
-  transition: background-color 0.2s ease-in;
-  background-color: var(--gradient-start);
-  background-attachment: fixed;
-  background-image: linear-gradient(
-    var(--gradient-angle),
-    transparent 0%,
-    var(--gradient-end) 100%
-  );
-}
-
-.theme--default,
-.theme--blue {
-  --gradient-start: var(--color-primary);
-  --gradient-end: var(--color-primary);
+  background-color: var(--paper);
+  color: var(--ink);
+  transition:
+    background-color 0.2s ease-in,
+    color 0.2s ease-in;
 }
 
 @media screen {
-  .theme--red {
-    --color-secondary: #d53369;
-    --gradient-start: #d53369;
-    --gradient-end: #daae51;
-
-    background-image: repeating-linear-gradient(
-      45deg,
-      transparent 0%,
-      transparent 50%,
-      var(--gradient-end) 50%,
-      var(--gradient-end) 100%
-    );
+  .theme--blue {
+    --paper: #eaeef1;
+    --card: #fafcfd;
+    --ink: #15202a;
+    --moss: #2f5d7c;
+    --on-moss: #eaeef1;
+    --accent: #e7790e;
+    --on-accent: #15202a;
   }
 
-  /* .theme--fugio {
-    --color-secondary: #143b58;
-    --gradient-start: var(--color-secondary);
-    --gradient-end: #c79041;
-    --color-page-bg: #fdfdfd;
-
-    background-image: repeating-linear-gradient(
-      90deg,
-      transparent 0,
-      transparent 25%,
-      var(--gradient-end) 25%,
-      var(--gradient-end) 40%,
-      #e8e8e8 40%,
-      #e8e8e8 100%
-    );
-  } */
+  .theme--red {
+    --paper: #f6e9e4;
+    --card: #fffaf7;
+    --ink: #2a1418;
+    --moss: #8c2a45;
+    --on-moss: #f6e9e4;
+    --accent: #daae51;
+    --on-accent: #2a1418;
+  }
 
   .theme--yellow {
-    --color-secondary: #fdbb2d;
-    --gradient-start: #fdbb2d;
-    --gradient-end: #22c1c3;
-    --color-page-bg: #f9f8e6;
+    --paper: #f9f3dc;
+    --card: #fffdf3;
+    --ink: #1b2626;
+    --moss: #1d7a7c;
+    --on-moss: #f9f3dc;
+    --accent: #fdbb2d;
+    --on-accent: #1b2626;
   }
 
   .theme--pink {
-    --color-secondary: #ffd1ff;
-    --gradient-start: #fad0c4;
-    --gradient-end: #ffd1ff;
+    --paper: #fbeef0;
+    --card: #fffafa;
+    --ink: #2b1b24;
+    --moss: #8f4a72;
+    --on-moss: #fbeef0;
+    --accent: #ff8a73;
+    --on-accent: #2b1b24;
   }
 
-  /* .theme--beach {
-    --color-secondary: #edb013;
-    --gradient-start: #146887;
-    --gradient-end: #edb013;
-
-    background-image: repeating-linear-gradient(
-      0deg,
-      transparent 0,
-      transparent 25%,
-      var(--gradient-end) 25%,
-      var(--gradient-end) calc(100vh - 180px),
-      #e8e8e8 10px,
-      #e8e8e8 100%
-    );
-  } */
-
   .theme--dark {
-    --color-page-bg: #232323;
-    --color-text: #f3f3f3;
-    --color-text-light: white;
-    --gradient-start: #607d8b;
-    --gradient-end: #607d8b;
-    --color-primary: #607d8b;
-    --color-secondary: #a04242;
+    --paper: #131a15;
+    --card: #1c251f;
+    --ink: #f2ecdf;
+    --moss: #2c3d31;
+    --on-moss: #f2ecdf;
+    --accent: #ff7a35;
+    --on-accent: #131a15;
+    --sticker-edge: var(--ink);
   }
 
   .theme--franz {
-    /* --font-heading: serif; */
-    --color-page-bg: #292929;
-    --color-text: #f9f8e6;
-    --color-text-light: #f9f8e6;
-    --gradient-start: #403f3f;
-    --gradient-end: #403f3f;
+    --paper: #292929;
+    --card: #333;
+    --ink: #f9f8e6;
+    --moss: #403f3f;
+    --on-moss: #f9f8e6;
+    --accent: #e7790e;
+    --on-accent: #1d1d1d;
+    --sticker-edge: var(--ink);
   }
 }

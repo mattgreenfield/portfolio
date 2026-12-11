@@ -1,9 +1,22 @@
+{%- comment -%}
+  Pill button or link.
+  Params: label, href (renders <a>), type, class, x_on_click, commandfor, command,
+  variant: "solid" (default, ink fill) or "ghost" (outline in the current text colour, for coloured cards)
+{%- endcomment -%}
 {%- assign button_class = class | default: '' -%}
 {%- assign button_x_on_click = x_on_click | default: '' -%}
+{%- assign button_commandfor = commandfor | default: '' -%}
+{%- assign button_command = command | default: '' -%}
+{%- assign button_base = 'button inline-flex min-h-12 cursor-pointer items-center gap-2.5 rounded-full px-6 font-sans text-base font-semibold no-underline transition hover:-translate-y-0.5 hover:bg-accent hover:text-on-accent hover:shadow-none' -%}
+{%- if variant == 'ghost' -%}
+  {%- assign button_tone = 'bg-transparent text-inherit shadow-[inset_0_0_0_2px_currentColor]' -%}
+{%- else -%}
+  {%- assign button_tone = 'bg-ink text-paper' -%}
+{%- endif -%}
 
 {%- if href -%}
-  {%- capture button_markup -%}<a href="{{ href }}" class="button{% if button_class != '' %} {{ button_class }}{% endif %}"><span>{{ label }}</span></a>{%- endcapture -%}
+  {%- capture button_markup -%}<a href="{{ href }}" class="{{ button_base }} {{ button_tone }}{% if button_class != '' %} {{ button_class }}{% endif %}">{{ label }}</a>{%- endcapture -%}
 {%- else -%}
-  {%- capture button_markup -%}<button type="{{ type | default: 'button' }}" class="button{% if button_class != '' %} {{ button_class }}{% endif %}"{% if button_x_on_click != '' %} x-on:click="{{ button_x_on_click }}"{% endif %}><span>{{ label }}</span></button>{%- endcapture -%}
+  {%- capture button_markup -%}<button type="{{ type | default: 'button' }}" class="{{ button_base }} {{ button_tone }}{% if button_class != '' %} {{ button_class }}{% endif %}"{% if button_x_on_click != '' %} x-on:click="{{ button_x_on_click }}"{% endif %}{% if button_commandfor != '' %} commandfor="{{ button_commandfor }}" command="{{ button_command }}"{% endif %}>{{ label }}</button>{%- endcapture -%}
 {%- endif -%}
 {{- button_markup | strip_newlines -}}

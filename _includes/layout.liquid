@@ -4,7 +4,7 @@ title: Matt Greenfield
 <!doctype html>
 <html
   lang="en"
-  class="theme"
+  class="theme scroll-pt-28"
   x-data="siteTheme"
   x-bind:class="{ [`theme--${theme}`]: true }"
 >
@@ -15,6 +15,9 @@ title: Matt Greenfield
       {{ title }}
       | Matt Greenfield
     </title>
+    {%- if noindex %}
+      <meta name="robots" content="noindex">
+    {%- endif %}
 
     <meta
       name="description"
@@ -26,7 +29,7 @@ title: Matt Greenfield
       href="/assets/styles/index.css?v={{ pkg.version }}"
     >
     <script src="/assets/scripts/alpine.js?v={{ pkg.version }}" defer></script>
-    <script src="/assets/scripts/alpine-v3.15.11.min.js" defer></script>
+    <script src="/assets/scripts/alpine.min.js?v={{ pkg.version }}" defer></script>
 
     <!-- favicon -->
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
@@ -37,78 +40,72 @@ title: Matt Greenfield
     <meta name="msapplication-TileColor" content="#da532c">
     <meta name="theme-color" content="#ffffff">
   </head>
-  <body class="font-sans border-b border-transparent">
-    <div class="page">
-      <header class="flex print:mb-4 mb-10">
-        <a aria-label="Matt Greenfield." class="header__logo" href="/">
-          {% include "components/matt-logo.liquid" %}
+  <body class="isolate font-sans">
+    {% include 'components/hobby-sticker-filters.liquid' %}
+    <div class="page bg-paper">
+      {%- comment -%} Sticky header: the negative margins cancel .page padding so the background runs edge to edge. {%- endcomment -%}
+      <header class="sticky top-0 z-30 -mx-3 -mt-3 mb-16 flex items-center bg-paper px-3 py-3 sm:-mx-4 sm:-mt-4 sm:mb-24 sm:px-4 md:-mx-6 md:-mt-6 md:px-6 print:static print:mx-0 print:mt-0 print:mb-4 print:p-0">
+        <a aria-label="Matt Greenfield." class="block w-28 sm:w-36" href="/">
+          {% include 'components/matt-logo.liquid' %}
         </a>
+        <div
+          class="scroll-progress pointer-events-none absolute inset-x-0 top-full h-1 bg-card print:hidden"
+          aria-hidden="true"
+        >
+          <div
+            class="h-full origin-left scale-x-0 bg-linear-to-r from-moss via-accent to-[color-mix(in_oklab,var(--accent),white_45%)]"
+          ></div>
+        </div>
 
         <div class="hidden print:block ml-auto">www.mattgreenfield.com</div>
 
-        <aside class="theme-picker print:hidden">
-          <button
-            type="button"
-            class="theme-picker__toggle"
-            aria-label="Change theme"
-            x-on:click="handleClick"
-          >
-            <span class="theme-picker__toggle__text">Change Theme</span>
-            <svg
-              stroke="currentColor"
-              fill="currentColor"
-              stroke-width="0"
-              viewBox="0 0 24 24"
-              height="1em"
-              width="1em"
-              xmlns="http://www.w3.org/2000/svg"
-            >
-              <path
-                d="M17.66 7.93L12 2.27 6.34 7.93c-3.12 3.12-3.12 8.19 0 11.31C7.9 20.8 9.95 21.58 12 21.58c2.05 0 4.1-.78 5.66-2.34 3.12-3.12 3.12-8.19 0-11.31zM12 19.59c-1.6 0-3.11-.62-4.24-1.76C6.62 16.69 6 15.19 6 13.59s.62-3.11 1.76-4.24L12 5.1v14.49z"
-              ></path>
-            </svg>
-          </button>
-        </aside>
+        {% include 'components/theme-picker.liquid' %}
       </header>
       <main class="container mb-8">
         {{ content }}
       </main>
     </div>
-    <footer class="flex flex-col-reverse sm:flex-row  items-start sm:items-end px-5 mx-auto max-w-screen-2xl gap-10 sm:gap-2 pt-40 pb-4 print:hidden">
-      <div>
-        <a aria-label="Matt Greenfield." class="block w-44 mb-4" href="/">
-          {% include "components/matt-logo.liquid" %}
-        </a>
-        <div class="print:hidden text-base">
-          Made with 11ty, Tailwind, and AlpineJs. Hosted on Netlify.
+    {%- comment -%}
+      The footer sits behind .page (sticky + negative z-index) and is uncovered as the page
+      scrolls away, name first. The name's letters animate across that reveal (motion.css).
+      min-h keeps enough scroll for the animation; the name size is capped so the footer never
+      outgrows the viewport.
+    {%- endcomment -%}
+    <footer class="sticky bottom-0 -z-10 flex min-h-[70svh] flex-col overflow-clip bg-moss text-on-moss print:hidden">
+      <div class="@container mx-auto flex w-full max-w-screen-2xl flex-1 flex-col justify-between px-[max(5vw,1rem)] pt-16 sm:pt-24">
+        <div class="flex flex-col gap-8 sm:flex-row sm:items-end sm:justify-between">
+          <div class="text-base">
+            <p class="m-0">Made with 11ty, Tailwind and Alpine.js. Hosted on Netlify.</p>
+            <small>© {% year %} Matt Greenfield</small>
+          </div>
+          <div>
+            {% include 'components/button.liquid',
+              href: '/cv/?print',
+              label: 'Print or save my CV',
+              variant: 'ghost'
+            %}
+          </div>
         </div>
-        <small>© {% year %} Matt Greenfield</small>
+        {%- comment -%} Font size: "GREENFIELD" is 4.594em wide in Archivo at 62.5% width / 900, so 100cqi/4.62 fills the container. {%- endcomment -%}
+        <p
+          class="mt-16 mb-0 pb-[0.06em] font-display text-[length:min(calc(100cqi/4.62),calc((100svh_-_20rem)/1.7))] leading-[0.8] font-black text-accent uppercase font-stretch-[62.5%] sm:mt-24"
+          aria-hidden="true"
+        >
+          {%- assign footer_name_index = 0 -%}
+          {%- assign footer_name_lines = 'Matt,Greenfield' | split: ',' -%}
+          {%- for footer_name_line in footer_name_lines -%}
+            <span class="block whitespace-nowrap">
+              {%- assign footer_name_letters = footer_name_line | split: '' -%}
+              {%- for footer_name_letter in footer_name_letters -%}
+                <span class="name-letter inline-block" style="--i: {{ footer_name_index }}">
+                  {{- footer_name_letter -}}
+                </span>
+                {%- assign footer_name_index = footer_name_index | plus: 1 -%}
+              {%- endfor -%}
+            </span>
+          {%- endfor -%}
+        </p>
       </div>
-      <ul class="print:hidden sm:ml-auto">
-        <li class="text-lg sm:text-right font-semibold">
-          <a
-            target="_blank"
-            rel="noopener noreferrer"
-            class="link"
-            href="https://github.com/mattgreenfield"
-          >
-            Github</a
-          >
-        </li>
-        <li class="text-lg sm:text-right font-semibold">
-          <a
-            target="_blank"
-            rel="noopener noreferrer"
-            class="link"
-            href="https://www.linkedin.com/in/matt-greenfield-43737653/"
-          >
-            LinkedIn</a
-          >
-        </li>
-        <li class="text-lg sm:text-right font-semibold">
-          <a href="mailto:gmattgreenfield@gmail.com" class="link"> gmattgreenfield@gmail.com </a>
-        </li>
-      </ul>
     </footer>
   </body>
 </html>

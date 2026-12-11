@@ -1,0 +1,464 @@
+/*
+  Slop: a joke theme in the style of a generic AI-generated poster.
+
+  The one deliberate exception to "a theme only swaps colour tokens": as well as its
+  palette, Slop restyles type, cards, stickers and buttons. Everything here is scoped
+  to .theme--slop and screen only, so the other themes and print are untouched.
+  It's unlayered, so it beats the Tailwind utilities in the markup.
+
+  Hooks: .button, .sticker and .stat-card come from their components; display
+  headings, .paper-card, .ink-fill, .ink-word, .timeline-fill, .timeline-dot and
+  .name-letter already exist.
+
+  Assets live in assets/slop/ (brush strokes and splatters, generated SVG) and
+  assets/fonts/slop/ (Knewave, Bangers, Permanent Marker). Browsers only download
+  them when this theme is active. Black brush SVGs are used as masks, so any colour
+  or gradient can be painted through them.
+*/
+
+@font-face {
+  font-family: "Slop Brush";
+  src: url("../fonts/slop/knewave.woff2") format("woff2");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Slop Comic";
+  src: url("../fonts/slop/bangers.woff2") format("woff2");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Slop Marker";
+  src: url("../fonts/slop/permanent-marker.woff2") format("woff2");
+  font-display: swap;
+}
+
+@media screen {
+  .theme--slop {
+    --paper: #12081f;
+    --card: #1e0f35;
+    --ink: #fff4dc;
+    --moss: #4b14a0;
+    --on-moss: #fff4dc;
+    --accent: #ffb800;
+    --on-accent: #1a0900;
+
+    --slop-hot: #ff2d75;
+    --slop-orange: #ff6a00;
+    --slop-purple: #7b2cff;
+    --slop-cyan: #22e0ff;
+    --slop-outline: #1a0030;
+    --slop-brush: "Slop Marker", Impact, sans-serif;
+    --slop-comic: "Slop Comic", Impact, sans-serif;
+    --slop-marker: "Slop Marker", "Marker Felt", "Comic Sans MS", cursive;
+    --slop-fire: linear-gradient(180deg, #fff27a 0%, #ffb800 45%, #ff6a00 100%);
+    --slop-hot-paint: linear-gradient(90deg, var(--slop-orange), var(--slop-hot));
+  }
+
+  /* Background: paint splatters that scroll with the page, neon glows and sparkles that don't. */
+  html.theme--slop .page {
+    background:
+      url("../slop/splatter-hot.svg") right -6rem top 9% / min(30rem, 60vw) no-repeat scroll,
+      url("../slop/splatter-purple.svg") left -8rem top 33% / min(34rem, 65vw) no-repeat scroll,
+      url("../slop/splatter-hot.svg") right -9rem top 58% / min(26rem, 55vw) no-repeat scroll,
+      url("../slop/splatter-purple.svg") left -5rem top 84% / min(30rem, 60vw) no-repeat scroll,
+      radial-gradient(2px 2px at 12% 18%, #fff 50%, transparent 51%) fixed,
+      radial-gradient(2px 2px at 78% 9%, #fff 50%, transparent 51%) fixed,
+      radial-gradient(3px 3px at 64% 42%, #ffe27a 50%, transparent 51%) fixed,
+      radial-gradient(2px 2px at 30% 66%, #fff 50%, transparent 51%) fixed,
+      radial-gradient(3px 3px at 88% 74%, #ffe27a 50%, transparent 51%) fixed,
+      radial-gradient(
+          60vmax 40vmax at 100% 0%,
+          color-mix(in oklab, var(--slop-orange) 40%, transparent),
+          transparent 70%
+        )
+        fixed,
+      radial-gradient(
+          50vmax 40vmax at 0% 45%,
+          color-mix(in oklab, var(--slop-purple) 45%, transparent),
+          transparent 70%
+        )
+        fixed,
+      radial-gradient(
+          50vmax 40vmax at 100% 100%,
+          color-mix(in oklab, var(--slop-hot) 30%, transparent),
+          transparent 70%
+        )
+        fixed,
+      var(--paper);
+  }
+
+  /* Film grain over everything. */
+  html.theme--slop body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    pointer-events: none;
+    opacity: 0.18;
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* Shared "poster type": fire fill, fat outline, hard pink shadow. */
+  html.theme--slop
+    :is(h2, h3, .heading-xl, .heading-1, .heading-2, .heading-3):not(
+      .sr-only,
+      .heading-4,
+      .heading-5,
+      .heading-6
+    ),
+  html.theme--slop footer .name-letter {
+    background: var(--slop-fire);
+    background-clip: text;
+    color: transparent;
+    -webkit-text-stroke: 0.08em var(--slop-outline);
+    paint-order: stroke fill;
+    filter: drop-shadow(0.05em 0.06em 0 var(--slop-hot))
+      drop-shadow(0 0 0.3em color-mix(in oklab, var(--slop-orange) 55%, transparent));
+    font-weight: 400;
+    text-transform: uppercase;
+  }
+
+  /* Smaller display headings (job names, principles, dialog titles) in comic caps. */
+  html.theme--slop
+    :is(h2, h3, .heading-1, .heading-2, .heading-3):not(
+      .heading-xl,
+      .sr-only,
+      .heading-4,
+      .heading-5,
+      .heading-6
+    ) {
+    font-family: var(--slop-comic);
+    letter-spacing: 0.02em;
+    line-height: 1;
+  }
+
+  /* Section headings: painted brush lettering on a brush swipe, with a splat. */
+  html.theme--slop h2.heading-xl:not(.sr-only),
+  html.theme--slop .stat-card .heading-xl {
+    font-family: var(--slop-brush);
+    line-height: 1;
+    letter-spacing: 0;
+  }
+
+  html.theme--slop h2.heading-xl:not(.sr-only) {
+    position: relative;
+    isolation: isolate;
+    width: fit-content;
+    rotate: -4deg;
+
+    &::before {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      inset: 12% -14% 0% -10%;
+      background: var(--slop-hot-paint);
+      mask: url("../slop/swipe.svg") center / 100% 100% no-repeat;
+    }
+
+    &::after {
+      content: "";
+      position: absolute;
+      z-index: -2;
+      top: -0.5em;
+      right: -0.9em;
+      width: 1.6em;
+      aspect-ratio: 1;
+      background: url("../slop/splatter-purple.svg") center / contain no-repeat;
+      rotate: 30deg;
+    }
+  }
+
+  /* Job and principle titles get a brushed underline, in rotating colours. */
+  html.theme--slop h3:is(.heading-1, .heading-2) {
+    position: relative;
+    isolation: isolate;
+    width: fit-content;
+    padding-bottom: 0.15em;
+
+    &::after {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      left: -0.2em;
+      right: -0.4em;
+      bottom: -0.05em;
+      height: 0.45em;
+      background: var(--slop-cyan);
+      mask: url("../slop/underline.svg") center / 100% 100% no-repeat;
+    }
+  }
+  html.theme--slop li:nth-child(3n + 1) h3::after {
+    background: var(--slop-hot);
+  }
+  html.theme--slop li:nth-child(3n + 2) h3::after {
+    background: var(--slop-purple);
+  }
+
+  /* Letter: highlighter swipes, a circled word, and an emoji on every paragraph. */
+  html.theme--slop .ink-fill:nth-of-type(1) .ink-word:is(:nth-child(4), :nth-child(5)),
+  html.theme--slop .ink-fill:nth-of-type(2) .ink-word:nth-last-child(-n + 3) {
+    background: url("../slop/highlight.svg") center 60% / 110% 75% no-repeat;
+  }
+
+  html.theme--slop
+    .ink-fill:nth-of-type(3)
+    .ink-word:is(:nth-child(1), :nth-child(2), :nth-child(3)) {
+    text-decoration: underline wavy var(--slop-hot) 0.08em;
+    text-underline-offset: 0.2em;
+  }
+
+  html.theme--slop .ink-fill:nth-of-type(4) .ink-word:nth-child(3) {
+    position: relative;
+    display: inline-block;
+
+    &::after {
+      content: "";
+      position: absolute;
+      inset: -0.3em -0.35em;
+      background: var(--slop-hot);
+      mask: url("../slop/circle.svg") center / 100% 100% no-repeat;
+      rotate: -8deg;
+      pointer-events: none;
+    }
+  }
+
+  html.theme--slop .ink-fill::after {
+    content: " 🔥";
+  }
+  html.theme--slop .ink-fill:nth-of-type(2)::after {
+    content: " 🚀";
+  }
+  html.theme--slop .ink-fill:nth-of-type(3)::after {
+    content: " 💯";
+  }
+  html.theme--slop .ink-fill:nth-of-type(4)::after {
+    content: " ✨";
+  }
+
+  /* Labels: handwritten marker on a painted banner. */
+  html.theme--slop :is(.subheading, .stat-card h3) {
+    position: relative;
+    isolation: isolate;
+    width: fit-content;
+    padding: 0.2em 0.7em 0.15em;
+    font-family: var(--slop-marker);
+    font-weight: 400;
+    color: #fff;
+    rotate: -2deg;
+
+    &::before {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      inset: -0.1em -0.3em;
+      background: var(--slop-hot);
+      mask: url("../slop/swipe-alt.svg") center / 100% 100% no-repeat;
+    }
+  }
+  html.theme--slop .stat-card h3::before {
+    background: var(--slop-purple);
+  }
+
+  /* Principles: numbers become a checklist, quotes go handwritten. */
+  html.theme--slop li > div > p[aria-hidden="true"]::before {
+    content: "✅ ";
+  }
+  html.theme--slop li > div:last-child > p:first-child {
+    font-family: var(--slop-marker);
+    font-weight: 400;
+    color: var(--accent);
+    rotate: -1deg;
+  }
+
+  /* Stat numbers get a scribbled circle. */
+  html.theme--slop .stat-card .heading-xl {
+    position: relative;
+    isolation: isolate;
+    width: fit-content;
+
+    &::before {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      inset: -0.15em -0.35em;
+      background: var(--slop-cyan);
+      mask: url("../slop/circle.svg") center / 100% 100% no-repeat;
+    }
+  }
+
+  /* Stickers become explosion bursts. */
+  html.theme--slop .sticker {
+    padding: 1.3em 1.7em;
+    border-radius: 0;
+    background: radial-gradient(circle, #fff27a, var(--accent) 60%, var(--slop-orange));
+    color: var(--slop-hot);
+    box-shadow: none;
+    font-family: var(--slop-comic);
+    font-weight: 400;
+    font-size: 1.7rem;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    -webkit-text-stroke: 0.12em var(--slop-outline);
+    paint-order: stroke fill;
+    clip-path: polygon(
+      50% 0%,
+      58% 14.9%,
+      71.7% 5%,
+      72.4% 21.9%,
+      89.1% 18.8%,
+      82.4% 34.4%,
+      98.7% 38.9%,
+      86% 50%,
+      98.7% 61.1%,
+      82.4% 65.6%,
+      89.1% 81.2%,
+      72.4% 78.1%,
+      71.7% 95%,
+      58% 85.1%,
+      50% 100%,
+      42% 85.1%,
+      28.3% 95%,
+      27.6% 78.1%,
+      10.9% 81.2%,
+      17.6% 65.6%,
+      1.3% 61.1%,
+      14% 50%,
+      1.3% 38.9%,
+      17.6% 34.4%,
+      10.9% 18.8%,
+      27.6% 21.9%,
+      28.3% 5%,
+      42% 14.9%
+    );
+  }
+
+  /* Buttons: a slap of paint. */
+  html.theme--slop .button {
+    min-height: 3.5rem;
+    padding-inline: 2rem;
+    border-radius: 0;
+    background: url("../slop/button.svg") center / 100% 100% no-repeat;
+    box-shadow: none;
+    color: #fff;
+    font-family: var(--slop-comic);
+    font-weight: 400;
+    font-size: 1.4rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    -webkit-text-stroke: 0.1em var(--slop-outline);
+    paint-order: stroke fill;
+    filter: drop-shadow(0 0 12px color-mix(in oklab, var(--slop-hot) 60%, transparent));
+
+    &:hover {
+      rotate: -3deg;
+      scale: 1.06;
+      filter: drop-shadow(0 0 18px var(--slop-hot)) saturate(1.3);
+    }
+  }
+
+  /* Cards: neon edge, glow and a paint splat on the corner. */
+  html.theme--slop :is(.paper-card, .stat-card) {
+    position: relative;
+    isolation: isolate;
+    border: 2px solid color-mix(in oklab, var(--slop-hot) 80%, transparent);
+    box-shadow:
+      0 0 0 1px var(--slop-outline),
+      0 0 30px color-mix(in oklab, var(--slop-purple) 55%, transparent);
+  }
+  html.theme--slop .paper-card::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    top: -2rem;
+    right: -1.5rem;
+    width: 7rem;
+    aspect-ratio: 1;
+    background: url("../slop/splatter-hot.svg") center / contain no-repeat;
+    rotate: 20deg;
+  }
+  html.theme--slop li:nth-child(even) > .paper-card::before {
+    background-image: url("../slop/splatter-purple.svg");
+    rotate: -40deg;
+  }
+  html.theme--slop .stat-card.bg-accent {
+    background: var(--slop-fire);
+  }
+
+  /* Timeline: a painted stroke instead of a hairline. */
+  html.theme--slop .timeline-fill::before,
+  html.theme--slop .timeline-fill::after {
+    width: 0.9rem;
+    mask: url("../slop/vertical.svg") center / 100% 100% no-repeat;
+  }
+  html.theme--slop .timeline-fill::before {
+    background: var(--slop-purple);
+  }
+  html.theme--slop .timeline-fill::after {
+    background: linear-gradient(180deg, var(--accent), var(--slop-hot));
+  }
+  html.theme--slop .timeline-dot {
+    box-shadow:
+      0 0 0 6px var(--paper),
+      0 0 18px 4px var(--accent);
+  }
+
+  html.theme--slop .link {
+    text-decoration-style: wavy;
+    text-decoration-color: var(--slop-hot);
+  }
+
+  /* Footer: brush lettering on a giant swipe. */
+  html.theme--slop footer {
+    background:
+      url("../slop/splatter-hot.svg") right -4rem top -3rem / 18rem no-repeat,
+      linear-gradient(160deg, var(--moss), #1a0638 70%);
+  }
+  html.theme--slop footer p[aria-hidden="true"] {
+    position: relative;
+    isolation: isolate;
+    font-family: var(--slop-brush);
+    line-height: 0.95;
+    /* "GREENFIELD" is 6.31em wide in Permanent Marker (4.59em in Archivo), so refit it. */
+    font-size: min(calc(100cqi / 6.5), calc((100svh - 20rem) / 1.7));
+
+    &::before {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      inset: 30% -2% 5% -4%;
+      background: var(--slop-hot-paint);
+      mask: url("../slop/swipe-alt.svg") center / 100% 100% no-repeat;
+      rotate: -3deg;
+    }
+  }
+  html.theme--slop footer .name-letter {
+    -webkit-text-stroke-width: 0.04em;
+    filter: drop-shadow(0.03em 0.03em 0 var(--slop-hot));
+  }
+
+  /* Theme picker tile: a tiny poster. */
+  label > .theme--slop {
+    background:
+      url("../slop/splatter-hot.svg") right -0.8rem center / 4rem no-repeat,
+      linear-gradient(135deg, var(--slop-purple), var(--slop-hot) 60%, var(--slop-orange));
+
+    > * {
+      background: transparent;
+    }
+
+    > :first-child {
+      font-family: var(--slop-brush);
+      font-weight: 400;
+      color: var(--accent);
+      -webkit-text-stroke: 0.1em var(--slop-outline);
+      paint-order: stroke fill;
+    }
+
+    > :last-child > * {
+      display: none;
+    }
+  }
+}

@@ -2,8 +2,9 @@
 tags: [Vue 3, Laravel, Cypress, Tailwind]
 name: Upzelo
 slug: upzelo
-job: Senior frontend developer
+job: Senior Frontend Developer
 summary: First frontend hire at Upzelo, owning delivery across three products, introducing Storybook and Cypress for daily releases, leading migration from Laravel Blade to Vue 3, and building a component-first frontend foundation that design and product could iterate on quickly without blocking engineering delivery.
+tagline: First frontend hire, owning the product, admin and marketing codebases. Moved all three from Laravel Blade to Vue 3, built a shared design system, and added Storybook and Cypress so we could release daily. Design and UX could ship marketing changes without waiting on engineering.
 images:
   ["upzelo/1.jpg", "upzelo/2.jpg", "upzelo/3.jpg", "upzelo/4.jpg", "upzelo/5.jpg", "upzelo/6.jpg"]
 date: 2021-09-01

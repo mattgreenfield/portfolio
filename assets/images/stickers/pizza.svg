@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 340" width="300" height="340">
+  <title>Pizza slice sticker</title>
+  <g>
+    <!-- cheese, with a drip off the right edge -->
+    <path d="M48 92 Q150 62 252 92 L221 155 C230 170 236 200 226 207 C216 214 208 200 206 186 L153 295 C151 300 149 300 147 295 Z" fill="#f6c945" stroke="#1d2620" stroke-width="6" stroke-linejoin="round"/>
+    <path d="M200 98 Q230 92 246 98 L216 160 C222 174 228 196 222 202 C214 206 210 196 206 186 L156 288 Z" fill="#e8ab2e"/>
+    <path d="M72 120 L132 250" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity="0.85"/>
+    <path d="M48 92 Q150 62 252 92 L221 155 C230 170 236 200 226 207 C216 214 208 200 206 186 L153 295 C151 300 149 300 147 295 Z" fill="none" stroke="#1d2620" stroke-width="6" stroke-linejoin="round"/>
+    <!-- pepperoni -->
+    <g stroke="#1d2620" stroke-width="4">
+      <circle cx="116" cy="132" r="22" fill="#c23a2b"/>
+      <circle cx="186" cy="134" r="20" fill="#c23a2b"/>
+      <circle cx="152" cy="200" r="19" fill="#c23a2b"/>
+      <circle cx="150" cy="252" r="12" fill="#c23a2b"/>
+    </g>
+    <g fill="#8e2419">
+      <circle cx="108" cy="126" r="3.5"/><circle cx="124" cy="140" r="3"/><circle cx="120" cy="122" r="2.4"/>
+      <circle cx="180" cy="130" r="3"/><circle cx="192" cy="142" r="3.5"/>
+      <circle cx="146" cy="196" r="3"/><circle cx="160" cy="206" r="3.5"/>
+      <circle cx="148" cy="254" r="2.4"/>
+    </g>
+    <g fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity="0.8">
+      <path d="M100 122 A16 16 0 0 1 110 114"/><path d="M172 126 A14 14 0 0 1 180 119"/><path d="M139 192 A13 13 0 0 1 146 186"/>
+    </g>
+    <!-- basil -->
+    <g stroke="#1d2620" stroke-width="3.4" stroke-linejoin="round">
+      <path d="M100 176 C108 160 128 160 134 170 C124 182 108 184 100 176 Z" fill="#5d8a3c"/>
+      <path d="M196 170 C210 160 226 168 226 178 C212 184 200 180 196 170 Z" fill="#5d8a3c"/>
+    </g>
+    <g stroke="#1d2620" stroke-width="2" stroke-linecap="round">
+      <path d="M102 175 L128 169"/><path d="M198 171 L222 177"/>
+    </g>
+    <!-- crust -->
+    <path d="M30 72 Q150 22 270 72 C278 86 272 100 256 102 Q150 70 44 102 C28 100 22 86 30 72 Z" fill="#e0a35a" stroke="#1d2620" stroke-width="6" stroke-linejoin="round"/>
+    <path d="M200 60 Q240 64 266 76 C270 88 266 96 256 98 Q232 88 206 82 Z" fill="#c6863e"/>
+    <path d="M50 74 Q100 54 140 50" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round" opacity="0.85"/>
+    <g fill="#9c5f22"><circle cx="96" cy="72" r="2.4"/><circle cx="156" cy="62" r="2.4"/><circle cx="214" cy="72" r="2.4"/></g>
+  </g>
+  <g fill="none" stroke-linecap="round">
+    <path d="M 13.9 83.0 L 20 82" stroke="#000" stroke-width="2" opacity="0.14"/>
+    <path d="M 13.9 84.8 L 20 83.8" stroke="#fff" stroke-width="1.2" opacity="0.3"/>
+    <path d="M 236.2 138.4 L 231 137" stroke="#000" stroke-width="2" opacity="0.14"/>
+    <path d="M 236.2 140.2 L 231 138.8" stroke="#fff" stroke-width="1.2" opacity="0.3"/>
+    <path d="M 162.9 310.9 L 160 306" stroke="#000" stroke-width="2" opacity="0.14"/>
+    <path d="M 162.9 312.7 L 160 307.8" stroke="#fff" stroke-width="1.2" opacity="0.3"/>
+  </g>
+</svg>

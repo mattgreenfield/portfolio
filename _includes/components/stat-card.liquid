@@ -1,0 +1,17 @@
+{%- comment -%}
+  Tall, tilted card for a headline number, or a photo.
+  Params: number, label, note, tone: "card" (default), "moss" or "accent", rotate (degrees, default 0),
+  image + alt (renders a photo card instead of a number), class
+{%- endcomment -%}
+{%- assign stat_rotate = rotate | default: 0 -%}
+{%- case tone -%}
+  {%- when 'moss' -%}{%- assign stat_tone = 'bg-moss text-on-moss' -%}
+  {%- when 'accent' -%}{%- assign stat_tone = 'bg-accent text-on-accent' -%}
+  {%- else -%}{%- assign stat_tone = 'border border-rule bg-card text-ink' -%}
+{%- endcase -%}
+{%- if image -%}
+  {%- capture stat_markup -%}<figure class="stat-card motion-deal media-cover m-0 aspect-[3/4.3] rotate-(--r) overflow-hidden rounded-card{% if class %} {{ class }}{% endif %}" style="--r: {{ stat_rotate }}deg">{% image image, alt, '(min-width: 900px) 25vw, 50vw' %}</figure>{%- endcapture -%}
+{%- else -%}
+  {%- capture stat_markup -%}<article class="stat-card motion-deal flex min-h-64 flex-col rotate-(--r) rounded-card p-5 sm:aspect-[3/4.3] sm:p-7 {{ stat_tone }}{% if class %} {{ class }}{% endif %}" style="--r: {{ stat_rotate }}deg"><p class="heading-xl m-0">{{ number }}</p><h3 class="heading-5 mt-2 mb-0">{{ label }}</h3>{% if note %}<p class="mt-auto border-t border-current pt-4 text-base leading-snug">{{ note }}</p>{% endif %}</article>{%- endcapture -%}
+{%- endif -%}
+{{- stat_markup | strip_newlines -}}

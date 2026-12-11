@@ -26,7 +26,13 @@ export default function (eleventyConfig) {
   // Copy `img/` to `_site/img`
   eleventyConfig.addPassthroughCopy("assets/fonts");
   eleventyConfig.addPassthroughCopy("assets/scripts");
+  eleventyConfig.addPassthroughCopy("assets/slop");
+  eleventyConfig.addPassthroughCopy("assets/images/stickers");
+  eleventyConfig.addPassthroughCopy({
+    "node_modules/alpinejs/dist/cdn.min.js": "assets/scripts/alpine.min.js",
+  });
   eleventyConfig.addPassthroughCopy({ "assets/favicon": "/" });
+  eleventyConfig.addPassthroughCopy("_redirects");
 
   eleventyConfig.addLiquidShortcode("image", imageShortcode);
 
@@ -43,20 +49,32 @@ export default function (eleventyConfig) {
   });
   eleventyConfig.addShortcode("year", () => `${new Date().getFullYear()}`);
 
-  eleventyConfig.addCollection("blog", function (collectionApi) {
-    return collectionApi.getFilteredByGlob("blog/*.md").reverse();
-  });
+  // Wraps each word of an HTML string in <span class="ink-word"> with its index (--i) and
+  // the word count (--n), for the scroll-driven ink fill in assets/styles/motion.css.
+  // Tags are left alone, so inline markup like <br> or <a> keeps working.
+  eleventyConfig.addFilter("inkWords", function (html = "") {
+    const parts = String(html)
+      .trim()
+      .split(/(<[^>]+>)/);
+    const total = parts
+      .filter((part) => !part.startsWith("<"))
+      .join(" ")
+      .split(/\s+/)
+      .filter(Boolean).length;
+    let index = 0;
 
-  // List of all the 'tech' tags
-  eleventyConfig.addCollection("tech", function (collectionApi) {
-    const tagsList = new Set();
-    collectionApi.getAll().map((item) => {
-      if (item.data.tags) {
-        // handle pages that don't have tags
-        item.data.tags.filter((tag) => !["job"].includes(tag)).map((tag) => tagsList.add(tag));
-      }
-    });
-    return tagsList;
+    return parts
+      .map((part) => {
+        if (part.startsWith("<")) {
+          return part;
+        }
+        return part.replace(/\S+/g, (word) => {
+          const span = `<span class="ink-word" style="--i: ${index}; --n: ${total}">${word}</span>`;
+          index += 1;
+          return span;
+        });
+      })
+      .join("");
   });
 
   return {

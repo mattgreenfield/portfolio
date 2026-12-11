@@ -1,8 +1,0 @@
-{% assign badge_class = 'badge' %}
-{% if class %}
-  {% assign badge_class = badge_class | append: ' ' | append: class %}
-{% endif %}
-{% if color %}
-  {% assign badge_class = badge_class | append: ' badge--' | append: color %}
-{% endif %}
-<span class="{{ badge_class }}">{{ label }}</span>
